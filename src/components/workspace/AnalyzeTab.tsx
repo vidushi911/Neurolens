@@ -109,33 +109,6 @@ export const AnalyzeTab: React.FC<AnalyzeTabProps> = ({
         </p>
       </div>
 
-      {/* Input -> Processing -> Output Diagram Box */}
-      <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-        <span className="text-[10px] font-mono font-bold uppercase text-slate-400 block">
-          Analytical Architecture: Input → Processing → Output
-        </span>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs font-mono">
-          <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
-            <span className="text-[10px] text-slate-400 block font-bold">1. INPUT DATA MATRIX</span>
-            <div className="font-bold text-slate-900">{state.datasetMeta.accessionId} ({state.samples.length} Samples)</div>
-            <p className="text-[11px] text-slate-500 font-sans">Normalized Log2 Gene Expression Levels</p>
-          </div>
-
-          <div className="p-3 bg-slate-900 text-white rounded-xl border border-slate-800 space-y-1">
-            <span className="text-[10px] text-cyan-400 block font-bold">2. PROCESSING &amp; AI</span>
-            <div className="font-bold text-cyan-300">XGBoost + TreeSHAP</div>
-            <p className="text-[11px] text-slate-400 font-sans">Gradient boosting ensemble &amp; feature attribution</p>
-          </div>
-
-          <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
-            <span className="text-[10px] text-slate-400 block font-bold">3. OUTPUT SIGNATURE</span>
-            <div className="font-bold text-slate-900">AD-associated Molecular Signature</div>
-            <p className="text-[11px] text-slate-500 font-sans">Non-diagnostic research profile &amp; pathways</p>
-          </div>
-        </div>
-      </div>
-
       {/* Dataset Selection Bar */}
       <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>

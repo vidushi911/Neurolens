@@ -1,14 +1,5 @@
-import React, { useState } from 'react';
-import { 
-  Database, 
-  Cpu, 
-  HelpCircle, 
-  Network, 
-  FlaskConical,
-  Download, 
-  ArrowRight,
-  Info
-} from 'lucide-react';
+import React from 'react';
+import { ArrowRight, BookOpen } from 'lucide-react';
 import { AnalysisState } from '../../types';
 import { WorkspaceTab } from './WorkspaceNav';
 
@@ -18,198 +9,336 @@ interface OverviewTabProps {
   onOpenGeneModal: (symbol: string) => void;
 }
 
-export const OverviewTab: React.FC<OverviewTabProps> = ({
-  state,
-  setActiveTab,
-  onOpenGeneModal
-}) => {
-  const [selectedStep, setSelectedStep] = useState<number>(1);
+interface GuideStep {
+  num: string;
+  title: string;
+  summary: string;
+  tabId?: WorkspaceTab;
+  actionLabel?: string;
+  geneSymbol?: string;
+  image?: string;
+  illustration: React.ReactNode;
+}
 
-  const steps = [
+export const OverviewTab: React.FC<OverviewTabProps> = ({
+  setActiveTab,
+  onOpenGeneModal,
+}) => {
+  const steps: GuideStep[] = [
     {
-      num: 1,
-      tabId: 'dataset' as WorkspaceTab,
-      title: '1. Choose your dataset',
-      short: 'Select an Alzheimer\'s GEO expression matrix or drop in your own file.',
-      desc: 'Start with public NCBI GEO dataset GSE63063 (100 human samples: 50 Alzheimer\'s vs 50 Healthy Control) or drop in your own experimental CSV/TSV expression file.',
-      icon: Database,
-      cta: 'Go to Dataset →'
+      num: '01',
+      title: 'Pick a Cohort or Search a Gene',
+      summary:
+        'Use the top bar dropdown to switch between NCBI GEO datasets (GSE63063, GSE1297, GSE5281) or search any gene symbol like APOE or BACE1.',
+      geneSymbol: 'APOE',
+      actionLabel: 'Inspect APOE',
+      illustration: (
+        <svg viewBox="0 0 260 110" className="w-full h-28" aria-hidden="true">
+          <rect x="12" y="16" width="236" height="34" rx="10" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.5" />
+          <circle cx="30" cy="33" r="6" fill="none" stroke="#0284c7" strokeWidth="2" />
+          <line x1="34" y1="37" x2="39" y2="42" stroke="#0284c7" strokeWidth="2" strokeLinecap="round" />
+          <text x="48" y="37" fontSize="9.5" fill="#64748b" fontFamily="JetBrains Mono, monospace">
+            Search APOE, BACE1, APP...
+          </text>
+          <rect x="14" y="64" width="70" height="24" rx="7" fill="#e0f2fe" stroke="#7dd3fc" />
+          <text x="24" y="79" fontSize="9" fill="#0369a1" fontWeight="700" fontFamily="JetBrains Mono, monospace">
+            GSE63063
+          </text>
+          <rect x="94" y="64" width="64" height="24" rx="7" fill="#f1f5f9" stroke="#cbd5e1" />
+          <text x="105" y="79" fontSize="9" fill="#475569" fontWeight="600" fontFamily="JetBrains Mono, monospace">
+            GSE1297
+          </text>
+          <rect x="168" y="64" width="76" height="24" rx="7" fill="#f1f5f9" stroke="#cbd5e1" />
+          <text x="180" y="79" fontSize="9" fill="#475569" fontWeight="600" fontFamily="JetBrains Mono, monospace">
+            GSE5281
+          </text>
+        </svg>
+      ),
     },
     {
-      num: 2,
-      tabId: 'analyze' as WorkspaceTab,
-      title: '2. Train & Analyze',
-      short: 'Train machine-learning models to classify AD vs. Control samples.',
-      desc: 'Our XGBoost model evaluates thousands of gene expression values simultaneously to distinguish Alzheimer\'s cases from control samples.',
-      icon: Cpu,
-      cta: 'Run Analysis →'
+      num: '02',
+      title: 'Load or Upload Expression Data',
+      summary:
+        'Open the Dataset tab to select a curated Alzheimer’s microarray cohort or upload your own CSV/TSV log2 gene-expression matrix.',
+      tabId: 'dataset',
+      actionLabel: 'Dataset Tab',
+      image: '/assets/gene_dna_background.jpg',
+      illustration: (
+        <svg viewBox="0 0 260 110" className="w-full h-28" aria-hidden="true">
+          <rect x="24" y="16" width="120" height="78" rx="8" fill="#ffffff" fillOpacity="0.92" stroke="#94a3b8" strokeWidth="1.5" />
+          <line x1="24" y1="36" x2="144" y2="36" stroke="#cbd5e1" />
+          <line x1="68" y1="16" x2="68" y2="94" stroke="#e2e8f0" />
+          <line x1="106" y1="16" x2="106" y2="94" stroke="#e2e8f0" />
+          <rect x="32" y="22" width="28" height="7" rx="3" fill="#0284c7" />
+          <rect x="75" y="22" width="24" height="7" rx="3" fill="#64748b" />
+          <rect x="113" y="22" width="24" height="7" rx="3" fill="#64748b" />
+          <rect x="32" y="45" width="26" height="6" rx="2" fill="#94a3b8" />
+          <rect x="75" y="45" width="20" height="6" rx="2" fill="#38bdf8" />
+          <rect x="113" y="45" width="20" height="6" rx="2" fill="#818cf8" />
+          <rect x="32" y="61" width="22" height="6" rx="2" fill="#94a3b8" />
+          <rect x="75" y="61" width="20" height="6" rx="2" fill="#a78bfa" />
+          <rect x="113" y="61" width="20" height="6" rx="2" fill="#38bdf8" />
+          <rect x="32" y="77" width="28" height="6" rx="2" fill="#94a3b8" />
+          <rect x="166" y="30" width="70" height="50" rx="10" fill="#0f172a" fillOpacity="0.88" stroke="#38bdf8" strokeWidth="1.5" />
+          <path d="M201 64 V44 M193 51 L201 43 L209 51" fill="none" stroke="#38bdf8" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          <text x="177" y="74" fontSize="8.5" fill="#e2e8f0" fontFamily="JetBrains Mono, monospace">
+            CSV / TSV
+          </text>
+        </svg>
+      ),
     },
     {
-      num: 3,
-      tabId: 'explain' as WorkspaceTab,
-      title: '3. Explain (SHAP Biomarkers)',
-      short: 'Identify top biomarker genes pushing predictions toward AD.',
-      desc: 'Instead of treating the model as a black box, SHAP calculates exact marginal contributions to reveal key driver genes like BACE1, APOE, APP, and PSEN1.',
-      icon: HelpCircle,
-      cta: 'View Biomarker Genes →'
+      num: '03',
+      title: 'Verify Cohort Balance & Features',
+      summary:
+        'Check sample counts (AD vs. Healthy Control), tissue type, and gene feature coverage before running model training.',
+      tabId: 'dataset',
+      actionLabel: 'View Matrix',
+      illustration: (
+        <svg viewBox="0 0 260 110" className="w-full h-28" aria-hidden="true">
+          <rect x="20" y="18" width="220" height="74" rx="10" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.5" />
+          <text x="36" y="38" fontSize="9.5" fill="#0f172a" fontWeight="700" fontFamily="Inter, sans-serif">
+            AD Cases (50)
+          </text>
+          <rect x="36" y="44" width="132" height="10" rx="5" fill="#e2e8f0" />
+          <rect x="36" y="44" width="110" height="10" rx="5" fill="#3b5dbf" />
+          <text x="36" y="70" fontSize="9.5" fill="#0f172a" fontWeight="700" fontFamily="Inter, sans-serif">
+            Healthy Controls (50)
+          </text>
+          <rect x="36" y="75" width="132" height="10" rx="5" fill="#e2e8f0" />
+          <rect x="36" y="75" width="110" height="10" rx="5" fill="#0ea5e9" />
+          <circle cx="206" cy="56" r="20" fill="#f0f9ff" stroke="#38bdf8" strokeWidth="2" />
+          <text x="193" y="59" fontSize="10" fill="#0369a1" fontWeight="700" fontFamily="JetBrains Mono, monospace">
+            50/50
+          </text>
+        </svg>
+      ),
     },
     {
-      num: 4,
-      tabId: 'pathways' as WorkspaceTab,
-      title: '4. Map Pathways',
-      short: 'Connect biomarker genes to biological pathways.',
-      desc: 'Map driver genes into KEGG, Reactome, and GO biological processes (amyloid clearance, tau hyperphosphorylation, neuroinflammation) via Enrichr API.',
-      icon: Network,
-      cta: 'Explore Pathways →'
+      num: '04',
+      title: 'Train the XGBoost Classifier',
+      summary:
+        'Head to the Analyze tab and click Run Classification to train the gradient-boosted tree model across all gene features.',
+      tabId: 'analyze',
+      actionLabel: 'Analyze Tab',
+      illustration: (
+        <svg viewBox="0 0 260 110" className="w-full h-28" aria-hidden="true">
+          <path d="M130 18 L82 52 M130 18 L178 52 M82 52 L54 84 M82 52 L106 84 M178 52 L154 84 M178 52 L206 84" stroke="#94a3b8" strokeWidth="2" fill="none" />
+          <circle cx="130" cy="18" r="10" fill="#3b5dbf" />
+          <circle cx="82" cy="52" r="9" fill="#0284c7" />
+          <circle cx="178" cy="52" r="9" fill="#6366f1" />
+          <circle cx="54" cy="84" r="7" fill="#0ea5e9" />
+          <circle cx="106" cy="84" r="7" fill="#38bdf8" />
+          <circle cx="154" cy="84" r="7" fill="#818cf8" />
+          <circle cx="206" cy="84" r="7" fill="#a855f7" />
+          <text x="124" y="21" fontSize="8" fill="#ffffff" fontWeight="700" fontFamily="JetBrains Mono, monospace">
+            ML
+          </text>
+        </svg>
+      ),
     },
     {
-      num: 5,
-      tabId: 'docking' as WorkspaceTab,
-      title: '5. Molecular Docking',
-      short: 'Dock candidate drugs against 3D target protein structures.',
-      desc: 'Fetch target 3D structures from RCSB PDB, run AutoDock Vina binding energy scoring, evaluate Lipinski Rule of 5 drug-likeness, and track lead compounds.',
-      icon: FlaskConical,
-      cta: 'Launch Docking Studio →'
+      num: '05',
+      title: 'Evaluate ROC-AUC & Compare Samples',
+      summary:
+        'Review classification accuracy, sensitivity, specificity, confusion matrix, and compare any two samples side-by-side.',
+      tabId: 'analyze',
+      actionLabel: 'Check Metrics',
+      illustration: (
+        <svg viewBox="0 0 260 110" className="w-full h-28" aria-hidden="true">
+          <rect x="20" y="14" width="102" height="82" rx="8" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.5" />
+          <line x1="34" y1="82" x2="110" y2="82" stroke="#94a3b8" strokeWidth="1.5" />
+          <line x1="34" y1="26" x2="34" y2="82" stroke="#94a3b8" strokeWidth="1.5" />
+          <line x1="34" y1="82" x2="110" y2="26" stroke="#cbd5e1" strokeDasharray="3 3" />
+          <path d="M34 82 Q 42 28, 110 26" fill="none" stroke="#0284c7" strokeWidth="3" strokeLinecap="round" />
+          <rect x="136" y="14" width="104" height="82" rx="8" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.5" />
+          <rect x="148" y="26" width="36" height="26" rx="4" fill="#d1fae5" stroke="#34d399" />
+          <rect x="190" y="26" width="36" height="26" rx="4" fill="#ffe4e6" stroke="#fda4af" />
+          <rect x="148" y="58" width="36" height="26" rx="4" fill="#ffe4e6" stroke="#fda4af" />
+          <rect x="190" y="58" width="36" height="26" rx="4" fill="#e0f2fe" stroke="#38bdf8" />
+          <text x="159" y="42" fontSize="9.5" fill="#065f46" fontWeight="700" fontFamily="JetBrains Mono, monospace">TP</text>
+          <text x="201" y="74" fontSize="9.5" fill="#075985" fontWeight="700" fontFamily="JetBrains Mono, monospace">TN</text>
+        </svg>
+      ),
     },
     {
-      num: 6,
-      tabId: 'download' as WorkspaceTab,
-      title: '6. Export Results',
-      short: 'Download data tables and complete lab reports.',
-      desc: 'Export high-resolution figures, docking poses, binding energies, and complete Markdown research reports for your lab notebook.',
-      icon: Download,
-      cta: 'Download Files →'
-    }
+      num: '06',
+      title: 'Reveal Driver Genes with SHAP',
+      summary:
+        'Open the Explain tab to rank biomarkers by TreeSHAP impact and click any gene bar to inspect its expression profile.',
+      tabId: 'explain',
+      actionLabel: 'Explain Tab',
+      illustration: (
+        <svg viewBox="0 0 260 110" className="w-full h-28" aria-hidden="true">
+          <line x1="130" y1="12" x2="130" y2="98" stroke="#94a3b8" strokeWidth="1.5" strokeDasharray="3 3" />
+          <text x="30" y="30" fontSize="9" fill="#334155" fontWeight="700" fontFamily="JetBrains Mono, monospace">BACE1</text>
+          <rect x="130" y="21" width="84" height="12" rx="4" fill="#e11d48" />
+          <text x="30" y="52" fontSize="9" fill="#334155" fontWeight="700" fontFamily="JetBrains Mono, monospace">APOE</text>
+          <rect x="130" y="43" width="66" height="12" rx="4" fill="#f43f5e" />
+          <text x="30" y="74" fontSize="9" fill="#334155" fontWeight="700" fontFamily="JetBrains Mono, monospace">TREM2</text>
+          <rect x="74" y="65" width="56" height="12" rx="4" fill="#0284c7" />
+          <text x="30" y="94" fontSize="9" fill="#334155" fontWeight="700" fontFamily="JetBrains Mono, monospace">BDNF</text>
+          <rect x="88" y="85" width="42" height="12" rx="4" fill="#38bdf8" />
+        </svg>
+      ),
+    },
+    {
+      num: '07',
+      title: 'Curate Your Custom Gene Panel',
+      summary:
+        'Shortlist high-SHAP driver genes inside the Explain tab and send them directly into downstream pathway enrichment.',
+      tabId: 'explain',
+      actionLabel: 'Build Panel',
+      illustration: (
+        <svg viewBox="0 0 260 110" className="w-full h-28" aria-hidden="true">
+          <rect x="22" y="20" width="56" height="24" rx="12" fill="#e0f2fe" stroke="#0284c7" strokeWidth="1.5" />
+          <text x="34" y="35" fontSize="9" fill="#0369a1" fontWeight="700" fontFamily="JetBrains Mono, monospace">APP +</text>
+          <rect x="22" y="54" width="62" height="24" rx="12" fill="#ede9fe" stroke="#7c3aed" strokeWidth="1.5" />
+          <text x="31" y="69" fontSize="9" fill="#5b21b6" fontWeight="700" fontFamily="JetBrains Mono, monospace">PSEN1 +</text>
+          <path d="M92 32 C 122 32, 122 55, 146 55 M92 66 C 122 66, 122 55, 146 55" fill="none" stroke="#64748b" strokeWidth="2" />
+          <rect x="150" y="22" width="90" height="66" rx="10" fill="#ffffff" stroke="#3b5dbf" strokeWidth="2" />
+          <text x="163" y="42" fontSize="8.5" fill="#3b5dbf" fontWeight="700" fontFamily="JetBrains Mono, monospace">MY PANEL</text>
+          <rect x="162" y="50" width="66" height="12" rx="4" fill="#dbeafe" />
+          <rect x="162" y="67" width="52" height="12" rx="4" fill="#ede9fe" />
+        </svg>
+      ),
+    },
+    {
+      num: '08',
+      title: 'Map Biological Pathways (Enrichr)',
+      summary:
+        'Switch to Pathways to query KEGG, Reactome, and GO Biological Process and visualize amyloid, tau, and microglial networks.',
+      tabId: 'pathways',
+      actionLabel: 'Pathways Tab',
+      image: '/assets/brain_network_background.jpg',
+      illustration: (
+        <svg viewBox="0 0 260 110" className="w-full h-28" aria-hidden="true">
+          <line x1="65" y1="30" x2="130" y2="55" stroke="#38bdf8" strokeWidth="2" />
+          <line x1="65" y1="82" x2="130" y2="55" stroke="#a855f7" strokeWidth="2" />
+          <line x1="130" y1="55" x2="195" y2="30" stroke="#38bdf8" strokeWidth="2" />
+          <line x1="130" y1="55" x2="195" y2="82" stroke="#a855f7" strokeWidth="2" />
+          <circle cx="130" cy="55" r="16" fill="#0f172a" fillOpacity="0.9" stroke="#38bdf8" strokeWidth="2.5" />
+          <circle cx="65" cy="30" r="10" fill="#0284c7" stroke="#ffffff" strokeWidth="2" />
+          <circle cx="65" cy="82" r="10" fill="#7c3aed" stroke="#ffffff" strokeWidth="2" />
+          <circle cx="195" cy="30" r="10" fill="#0ea5e9" stroke="#ffffff" strokeWidth="2" />
+          <circle cx="195" cy="82" r="10" fill="#a855f7" stroke="#ffffff" strokeWidth="2" />
+          <text x="115" y="58" fontSize="8" fill="#ffffff" fontWeight="700" fontFamily="JetBrains Mono, monospace">KEGG</text>
+        </svg>
+      ),
+    },
+    {
+      num: '09',
+      title: 'Simulate Therapy & 3D Docking',
+      summary:
+        'Open Docking to pick a patient profile, run the therapeutic response simulator, and inspect 3D target structures and binding scores.',
+      tabId: 'docking',
+      actionLabel: 'Docking Tab',
+      illustration: (
+        <svg viewBox="0 0 260 110" className="w-full h-28" aria-hidden="true">
+          <path d="M52 24 C 30 24, 24 56, 44 74 C 60 88, 92 88, 108 70 C 122 54, 114 26, 92 24 C 82 24, 78 44, 68 44 C 58 44, 60 24, 52 24 Z" fill="#e0f2fe" stroke="#0284c7" strokeWidth="2" />
+          <polygon points="70,32 82,39 82,53 70,60 58,53 58,39" fill="#7c3aed" fillOpacity="0.85" stroke="#ffffff" strokeWidth="1.5" />
+          <circle cx="176" cy="56" r="24" fill="none" stroke="#e2e8f0" strokeWidth="6" />
+          <circle cx="176" cy="56" r="24" fill="none" stroke="#059669" strokeWidth="6" strokeDasharray="110 160" strokeLinecap="round" transform="rotate(-120 176 56)" />
+          <text x="163" y="59" fontSize="10" fill="#065f46" fontWeight="700" fontFamily="JetBrains Mono, monospace">82%</text>
+          <text x="150" y="95" fontSize="8" fill="#475569" fontFamily="JetBrains Mono, monospace">BINDING FIT</text>
+        </svg>
+      ),
+    },
+    {
+      num: '10',
+      title: 'Review Summary & Export Reports',
+      summary:
+        'Check your synthesized molecular findings in Results, then download CSV tables and Markdown lab reports from the Download tab.',
+      tabId: 'download',
+      actionLabel: 'Download Tab',
+      illustration: (
+        <svg viewBox="0 0 260 110" className="w-full h-28" aria-hidden="true">
+          <rect x="44" y="16" width="84" height="78" rx="8" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.5" />
+          <rect x="56" y="28" width="46" height="7" rx="3" fill="#3b5dbf" />
+          <rect x="56" y="42" width="60" height="5" rx="2" fill="#cbd5e1" />
+          <rect x="56" y="52" width="54" height="5" rx="2" fill="#cbd5e1" />
+          <rect x="56" y="62" width="58" height="5" rx="2" fill="#cbd5e1" />
+          <rect x="56" y="74" width="38" height="10" rx="4" fill="#d1fae5" />
+          <rect x="148" y="30" width="70" height="50" rx="10" fill="#3b5dbf" />
+          <path d="M183 42 V62 M175 55 L183 63 L191 55" fill="none" stroke="#ffffff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          <text x="162" y="73" fontSize="8" fill="#e0f2fe" fontFamily="JetBrains Mono, monospace">MD / CSV</text>
+        </svg>
+      ),
+    },
   ];
 
-  const activeStepInfo = steps.find(s => s.num === selectedStep) || steps[0];
-
   return (
-    <div className="space-y-8 max-w-5xl mx-auto pb-12 font-sans">
-      {/* Researcher Greeting Header */}
-      <div className="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-4">
-        <div className="flex items-center gap-2 text-sky-800 font-mono text-xs uppercase tracking-wider font-semibold">
-          <Info className="w-4 h-4 text-sky-600" />
-          <span>NeuroLens Scientific Workflow</span>
-        </div>
-
-        <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 leading-tight">
-          From Gene Expression to 3D Target Docking.
-        </h1>
-
-        <p className="text-sm text-slate-600 leading-relaxed max-w-2xl">
-          NeuroLens integrates gene expression profiling, SHAP explainable AI, biological pathway enrichment, and 3D AutoDock Vina molecular docking into a unified scientific interface.
-        </p>
-
-        <div className="pt-2 flex flex-wrap items-center gap-3">
-          <button
-            onClick={() => setActiveTab('dataset')}
-            className="px-5 py-2.5 bg-sky-600 hover:bg-sky-500 text-white rounded-xl text-xs font-bold transition-all shadow-xs flex items-center gap-2 cursor-pointer"
-          >
-            <span>Start with Dataset</span>
-            <ArrowRight className="w-3.5 h-3.5 text-sky-200" />
-          </button>
-
-          <button
-            onClick={() => setActiveTab('docking')}
-            className="px-4 py-2.5 bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 rounded-xl text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer"
-          >
-            <FlaskConical className="w-3.5 h-3.5 text-sky-600" />
-            <span>Go directly to Docking</span>
-          </button>
-        </div>
-      </div>
-
-      {/* 6-Step Interactive Walkthrough Grid */}
-      <div className="space-y-4">
-        <h2 className="text-xs font-mono font-bold text-slate-400 uppercase tracking-wider">
-          Click any step to reveal instructions
-        </h2>
-
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
-          {steps.map((s) => {
-            const Icon = s.icon;
-            const isSelected = selectedStep === s.num;
-            return (
-              <div
-                key={s.num}
-                onClick={() => setSelectedStep(s.num)}
-                className={`p-4 rounded-xl border transition-all cursor-pointer space-y-3 flex flex-col justify-between ${
-                  isSelected
-                    ? 'bg-[#D6EFFA] text-sky-950 border-sky-300 font-bold'
-                    : 'bg-white text-slate-800 border-slate-200 hover:border-slate-300'
-                }`}
-              >
-                <div className="flex items-center justify-between">
-                  <span className={`text-[10px] font-mono font-bold ${isSelected ? 'text-sky-800' : 'text-slate-400'}`}>
-                    STEP 0{s.num}
-                  </span>
-                  <Icon className={`w-4 h-4 ${isSelected ? 'text-sky-700' : 'text-slate-500'}`} />
-                </div>
-
-                <div>
-                  <h3 className="text-xs font-bold leading-snug">{s.title}</h3>
-                </div>
-
-                <div className={`text-[10px] ${isSelected ? 'text-sky-800 font-semibold' : 'text-slate-400'}`}>
-                  {isSelected ? 'Active' : 'View details →'}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Selected Step Explanation Detail Card */}
-        <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4 animate-fade-in">
-          <div className="flex items-start justify-between gap-4">
-            <div className="space-y-1">
-              <span className="text-[10px] font-mono font-bold text-slate-400 uppercase">
-                Step {activeStepInfo.num} Overview
-              </span>
-              <h3 className="text-lg font-bold text-slate-900">{activeStepInfo.title}</h3>
-            </div>
-
-            <button
-              onClick={() => setActiveTab(activeStepInfo.tabId)}
-              className="px-4 py-2 bg-sky-600 hover:bg-sky-500 text-white rounded-xl text-xs font-bold shadow-xs transition-colors flex items-center gap-1.5 shrink-0 cursor-pointer"
-            >
-              <span>{activeStepInfo.cta}</span>
-            </button>
+    <div className="max-w-5xl mx-auto pb-12 space-y-6 font-sans">
+      {/* Compact Header */}
+      <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="space-y-1">
+          <div className="inline-flex items-center gap-2 text-sky-700 font-mono text-[11px] uppercase tracking-wider font-bold">
+            <BookOpen className="w-3.5 h-3.5" />
+            <span>Quick Start Guide</span>
           </div>
-
-          <p className="text-xs text-slate-600 leading-relaxed max-w-3xl">
-            {activeStepInfo.desc}
+          <h1 className="text-2xl font-bold text-slate-900">
+            How to Use NeuroLens in 10 Steps
+          </h1>
+          <p className="text-xs text-slate-600">
+            Follow this step-by-step visual walkthrough from gene-expression selection to pathway mapping, 3D docking, and report export.
           </p>
         </div>
+
+        <button
+          onClick={() => setActiveTab('dataset')}
+          className="px-4 py-2.5 bg-[#3B5DBF] hover:opacity-95 text-white rounded-xl text-xs font-bold flex items-center gap-2 shrink-0 cursor-pointer transition-opacity"
+        >
+          <span>Start at Step 02</span>
+          <ArrowRight className="w-3.5 h-3.5" />
+        </button>
       </div>
 
-      {/* Dataset Summary Snapshot */}
-      <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
-        <div className="flex justify-between items-center">
-          <h3 className="text-sm font-bold text-slate-900">Loaded Dataset Snapshot</h3>
-          <span className="text-xs font-mono text-sky-800 bg-sky-50 px-2.5 py-0.5 rounded border border-sky-200">
-            {state.datasetMeta.accessionId}
-          </span>
-        </div>
+      {/* 10-Step Illustrated Guide Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {steps.map((step) => (
+          <article
+            key={step.num}
+            className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden flex flex-col justify-between hover:border-sky-300 transition-colors"
+          >
+            {/* Visual Illustration / Image Header */}
+            <div className="relative bg-slate-50 border-b border-slate-100 px-4 py-3 flex items-center justify-center overflow-hidden">
+              {step.image && (
+                <img
+                  src={step.image}
+                  alt={step.title}
+                  className="absolute inset-0 w-full h-full object-cover opacity-25"
+                />
+              )}
+              <span className="absolute top-2.5 left-3 px-2 py-0.5 rounded-md bg-white/95 border border-slate-200 text-[10px] font-mono font-bold text-sky-800 shadow-2xs z-10">
+                STEP {step.num}
+              </span>
+              <div className="relative z-10 w-full">{step.illustration}</div>
+            </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs p-4 bg-slate-50 rounded-xl font-mono">
-          <div>
-            <span className="text-slate-400 text-[10px] block">Samples</span>
-            <span className="font-bold text-slate-900">{state.samples.length}</span>
-          </div>
-          <div>
-            <span className="text-slate-400 text-[10px] block">AD / Healthy</span>
-            <span className="font-bold text-slate-900">{state.datasetMeta.adCount} AD / {state.datasetMeta.controlCount} Control</span>
-          </div>
-          <div>
-            <span className="text-slate-400 text-[10px] block">Gene Features</span>
-            <span className="font-bold text-slate-900">{state.genes.length} Genes</span>
-          </div>
-          <div>
-            <span className="text-slate-400 text-[10px] block">Organism</span>
-            <span className="font-bold text-slate-900">{state.datasetMeta.organism}</span>
-          </div>
-        </div>
+            {/* Brief Text + Action */}
+            <div className="p-4 flex items-end justify-between gap-3 flex-1">
+              <div className="space-y-1">
+                <h2 className="text-sm font-bold text-slate-900">{step.title}</h2>
+                <p className="text-xs text-slate-600 leading-relaxed">{step.summary}</p>
+              </div>
+
+              {(step.tabId || step.geneSymbol) && (
+                <button
+                  onClick={() => {
+                    if (step.geneSymbol) {
+                      onOpenGeneModal(step.geneSymbol);
+                    } else if (step.tabId) {
+                      setActiveTab(step.tabId);
+                    }
+                  }}
+                  className="px-3 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-[11px] font-semibold shrink-0 cursor-pointer transition-colors"
+                >
+                  {step.actionLabel} →
+                </button>
+              )}
+            </div>
+          </article>
+        ))}
       </div>
     </div>
   );

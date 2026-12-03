@@ -8,10 +8,7 @@ import { runEnrichrPathwayAnalysis } from './services/enrichrService';
 import { ScientificDisclaimerBanner } from './components/ScientificDisclaimerBanner';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
-import { WorkflowSection } from './components/WorkflowSection';
-import { WhyExistsSection } from './components/WhyExistsSection';
-import { TargetAudienceSection } from './components/TargetAudienceSection';
-import { FutureScopeSection } from './components/FutureScopeSection';
+import { NeuralTreeLanding } from './components/NeuralTreeLanding';
 
 import { WorkspaceNav, WorkspaceTab } from './components/workspace/WorkspaceNav';
 import { OverviewTab } from './components/workspace/OverviewTab';
@@ -146,6 +143,14 @@ export function App() {
 
   const workspaceRef = useRef<HTMLDivElement | null>(null);
 
+  const handleOpenWorkbench = (tab?: WorkspaceTab) => {
+    if (tab) {
+      setActiveTab(tab);
+    }
+    handleNavigateView('workspace');
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  };
+
   const handleSearchSubmit = (query: string) => {
     const cleanQuery = query.trim().toUpperCase();
     if (!cleanQuery) return;
@@ -171,42 +176,11 @@ export function App() {
         onSearchSubmit={handleSearchSubmit}
       />
 
-      {/* LANDING PAGE VIEW */}
+      {/* LANDING PAGE VIEW — Original Hero Cursor Spotlight + Scroll-Driven Brain & Neural Tree */}
       {currentView === 'landing' && (
         <main className="flex-1">
-          {/* Top Hero Section */}
           <HeroSection />
-
-          {/* Workflow, Why Exists & Target Audience Sections */}
-          <WorkflowSection />
-          <WhyExistsSection />
-          <TargetAudienceSection />
-
-          {/* PART 4 — Future Scope Section */}
-          <FutureScopeSection />
-
-          {/* Bottom Transition CTA */}
-          <section
-            className="relative py-20 text-center px-4 border-t border-slate-200 overflow-hidden bg-white"
-          >
-            <div className="relative z-10 max-w-2xl mx-auto p-8 sm:p-10 rounded-3xl bg-[#F5F8FC] border border-slate-200 shadow-2xs space-y-6">
-              <h2 className="text-3xl sm:text-4xl font-bold font-sans text-slate-900 tracking-tight">
-                Explore Alzheimer&apos;s Molecular Profiles.
-              </h2>
-              <p className="text-sm font-sans text-slate-600 font-normal leading-relaxed">
-                Launch NeuroLens Analytics with real NCBI GEO datasets (GSE63063, GSE1297, GSE5281) or drop in your experimental matrix.
-              </p>
-              <button
-                onClick={() => {
-                  handleSelectNCBIDataset(state.datasetMeta.accessionId);
-                  handleNavigateView('workspace');
-                }}
-                className="px-8 py-4 font-bold rounded-2xl text-sm shadow-sm transition-all hover:opacity-95 text-white bg-[#3B5DBF] cursor-pointer"
-              >
-                Open Workbench →
-              </button>
-            </div>
-          </section>
+          <NeuralTreeLanding onOpenWorkbench={handleOpenWorkbench} />
         </main>
       )}
 

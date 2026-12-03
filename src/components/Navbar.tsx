@@ -80,7 +80,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               </span>
             </div>
             <span className={`text-[10px] font-mono ${isWorkspace ? 'text-slate-500' : 'text-sky-100'}`}>
-              Alzheimer's Gene &amp; Docking Platform
+              Alzheimer&apos;s Gene &amp; Docking Platform
             </span>
           </div>
         </div>
@@ -143,7 +143,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           ) : (
             <button
               onClick={() => handleNavigate('landing')}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-semibold border transition-all bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-semibold border transition-all bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100 cursor-pointer"
             >
               <span>Back to Landing</span>
               <ArrowRight className="w-3.5 h-3.5 text-slate-500" />
