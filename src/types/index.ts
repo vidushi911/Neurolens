@@ -32,6 +32,10 @@ export interface DatasetMeta {
   sourceUrl: string;
   citation: string;
   description: string;
+  isSyntheticDemo?: boolean;
+  dataOrigin?: string;
+  preprocessingNote?: string;
+  scaleWarning?: string;
 }
 
 export interface XGBoostParams {
@@ -72,6 +76,11 @@ export interface ClassificationMetrics {
     adProbability: number;
   }>;
   benchmarks?: ModelBenchmarkItem[];
+  trainCount?: number;
+  testCount?: number;
+  modelType?: string;
+  explanationMethod?: string;
+  paramsUsed?: XGBoostParams;
 }
 
 export interface GeneSHAP {
@@ -111,6 +120,7 @@ export interface EnrichrPathway {
   combinedScore: number;
   overlappingGenes: string[];
   totalPathwayGenes: number;
+  isLiveEnrichr?: boolean;
 }
 
 export interface ScientificReference {

@@ -49,18 +49,18 @@ export const WorkflowSection: React.FC = () => {
 
   return (
     <section
-      className="relative py-20 px-4 sm:px-6 lg:px-8 border-b border-slate-200 overflow-hidden font-sans"
+      className="relative py-20 px-4 sm:px-6 lg:px-8 border-b border-[#D6C2AD] overflow-hidden font-sans"
       style={{ backgroundColor: '#F5F8FC' }}
     >
       <div className="relative z-10 max-w-6xl mx-auto space-y-12">
         <div className="text-center space-y-3">
-          <span className="text-xs font-mono font-bold uppercase tracking-wider px-3.5 py-1 rounded-full bg-sky-100 text-sky-900 border border-sky-200 inline-block">
+          <span className="text-xs font-mono font-bold uppercase tracking-wider px-3.5 py-1 rounded-full bg-[#EFE4D6] text-sky-900 border border-[#D6C2AD] inline-block">
             Step-by-Step Analytical Narrative
           </span>
-          <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 leading-tight">
+          <h2 className="text-3xl sm:text-4xl font-bold text-[#38251E] leading-tight">
             How NeuroLens Connects ML to Biology &amp; Target Docking
           </h2>
-          <p className="text-sm max-w-2xl mx-auto text-slate-600 font-normal">
+          <p className="text-sm max-w-2xl mx-auto text-[#52382C] font-normal">
             A continuous, transparent workflow from gene expression profiling to 3D molecular candidate screening.
           </p>
         </div>
@@ -72,24 +72,24 @@ export const WorkflowSection: React.FC = () => {
             return (
               <div
                 key={s.step}
-                className="p-4 rounded-2xl border border-slate-200 bg-white transition-all duration-300 flex flex-col justify-between shadow-2xs hover:border-sky-300 hover:shadow-xs"
+                className="p-4 rounded-2xl border border-[#D6C2AD] bg-[#FBF8F2] transition-all duration-300 flex flex-col justify-between shadow-2xs hover:border-sky-300 hover:shadow-xs"
               >
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-mono font-bold text-sky-900 bg-sky-100 px-2 py-0.5 rounded border border-sky-200">
+                    <span className="text-[10px] font-mono font-bold text-sky-900 bg-[#EFE4D6] px-2 py-0.5 rounded border border-[#D6C2AD]">
                       STEP {s.step}
                     </span>
-                    <div className="p-1.5 rounded-lg bg-[#3B5DBF] text-white">
+                    <div className="p-1.5 rounded-lg bg-[#52382C] text-white">
                       <Icon className="w-3.5 h-3.5 text-white" />
                     </div>
                   </div>
 
                   <div>
-                    <h3 className="text-xs font-bold tracking-wide text-slate-900">{s.title}</h3>
-                    <p className="text-[10px] font-mono text-[#3B5DBF] font-semibold">{s.subtitle}</p>
+                    <h3 className="text-xs font-bold tracking-wide text-[#38251E]">{s.title}</h3>
+                    <p className="text-[10px] font-mono text-[#52382C] font-semibold">{s.subtitle}</p>
                   </div>
 
-                  <p className="text-[11px] leading-relaxed text-slate-600 font-normal">
+                  <p className="text-[11px] leading-relaxed text-[#52382C] font-normal">
                     {s.desc}
                   </p>
                 </div>

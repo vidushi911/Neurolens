@@ -10,6 +10,7 @@ import {
   NEURAL_FINAL_CTA,
 } from '../data/neuralTreeContent';
 import { WorkspaceTab } from './workspace/WorkspaceNav';
+import { CoronalBrainVisual } from './CoronalBrainVisual';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -451,35 +452,15 @@ export const NeuralTreeLanding: React.FC<NeuralTreeLandingProps> = ({
   if (reducedMotion) {
     return (
       <section
-        className="py-16 px-4 sm:px-6 font-sans border-t border-slate-200"
+        className="py-16 px-4 sm:px-6 font-sans border-t border-[#D6C2AD]"
         style={{ backgroundColor: NEURAL_TREE_CONFIG.backgroundColor }}
       >
         <div className="max-w-4xl mx-auto space-y-10">
           <div id="static-brain-top" className="text-center space-y-4">
-            <svg viewBox="300 50 400 300" className="w-72 sm:w-96 mx-auto" aria-hidden="true">
-              {DESKTOP_BRAIN_LOBE_PATHS.map((d, idx) => (
-                <path
-                  key={`st-lobe-${idx}`}
-                  d={d}
-                  fill={idx < 2 ? NEURAL_TREE_CONFIG.colors.doodleFill : idx < 4 ? NEURAL_TREE_CONFIG.colors.cerebellumFill : 'none'}
-                  stroke={NEURAL_TREE_CONFIG.colors.trunkPrimary}
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              ))}
-              {DESKTOP_BRAIN_GYRI_DOODLES.map((d, idx) => (
-                <path
-                  key={`st-gyri-${idx}`}
-                  d={d}
-                  fill="none"
-                  stroke={idx % 2 === 0 ? NEURAL_TREE_CONFIG.colors.branchStroke : NEURAL_TREE_CONFIG.colors.twigStroke}
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                />
-              ))}
+            <svg viewBox="240 50 520 270" className="w-80 sm:w-[440px] mx-auto overflow-visible" aria-hidden="true">
+              <CoronalBrainVisual cx={500} cy={195} scale={1.08} />
             </svg>
-            <h2 className="text-3xl font-bold text-slate-900">{NEURAL_BRAIN_INTRO.title}</h2>
+            <h2 className="text-3xl font-bold text-[#38251E]">{NEURAL_BRAIN_INTRO.title}</h2>
           </div>
 
           <div className="space-y-6 border-l-2 border-[#6482D6]/50 pl-6">
@@ -487,17 +468,17 @@ export const NeuralTreeLanding: React.FC<NeuralTreeLandingProps> = ({
               <div
                 key={branch.id}
                 id={`static-${branch.id}`}
-                className="p-6 rounded-2xl bg-white border border-slate-200 shadow-2xs space-y-2.5 relative"
+                className="p-6 rounded-2xl bg-[#FBF8F2] border border-[#D6C2AD] shadow-2xs space-y-2.5 relative"
               >
-                <span className="absolute -left-[31px] top-6 w-3 h-3 rounded-full bg-[#3B5DBF] ring-4 ring-sky-200" />
-                <span className="text-xs font-mono font-bold text-[#3B5DBF] uppercase tracking-wider">
+                <span className="absolute -left-[31px] top-6 w-3 h-3 rounded-full bg-[#52382C] ring-4 ring-sky-200" />
+                <span className="text-xs font-mono font-bold text-[#52382C] uppercase tracking-wider">
                   {branch.eyebrow}
                 </span>
-                <h3 className="text-xl font-bold text-slate-900">{branch.title}</h3>
-                <p className="text-sm text-slate-600 leading-relaxed">{branch.description}</p>
+                <h3 className="text-xl font-bold text-[#38251E]">{branch.title}</h3>
+                <p className="text-sm text-[#52382C] leading-relaxed">{branch.description}</p>
                 <button
                   onClick={() => onOpenWorkbench(branch.targetTab)}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#3B5DBF] hover:underline pt-1 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#52382C] hover:underline pt-1 cursor-pointer"
                 >
                   <span>{branch.ctaLabel}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -508,13 +489,13 @@ export const NeuralTreeLanding: React.FC<NeuralTreeLandingProps> = ({
 
           <div
             id={`static-${NEURAL_FINAL_CTA.id}`}
-            className="p-8 rounded-3xl bg-white border border-slate-200 shadow-2xs text-center space-y-4"
+            className="p-8 rounded-3xl bg-[#FBF8F2] border border-[#D6C2AD] shadow-2xs text-center space-y-4"
           >
-            <h2 className="text-3xl font-bold text-slate-900">{NEURAL_FINAL_CTA.title}</h2>
-            <p className="text-base text-slate-600 max-w-xl mx-auto">{NEURAL_FINAL_CTA.description}</p>
+            <h2 className="text-3xl font-bold text-[#38251E]">{NEURAL_FINAL_CTA.title}</h2>
+            <p className="text-base text-[#52382C] max-w-xl mx-auto">{NEURAL_FINAL_CTA.description}</p>
             <button
               onClick={() => onOpenWorkbench('overview')}
-              className="px-8 py-4 font-bold rounded-2xl text-sm shadow-sm text-white bg-[#3B5DBF] cursor-pointer"
+              className="px-8 py-4 font-bold rounded-2xl text-sm shadow-sm text-white bg-[#52382C] cursor-pointer"
             >
               {NEURAL_FINAL_CTA.buttonLabel}
             </button>
@@ -528,7 +509,7 @@ export const NeuralTreeLanding: React.FC<NeuralTreeLandingProps> = ({
     <section
       ref={scrollTrackRef}
       aria-label="Neural tree discovery architecture"
-      className="relative w-full font-sans border-t border-slate-200 doodle-grid-pattern-light"
+      className="relative w-full font-sans border-t border-[#D6C2AD] doodle-grid-pattern-light"
       style={{
         height: `${NEURAL_TREE_CONFIG.scrollTrackVh}vh`,
         backgroundColor: NEURAL_TREE_CONFIG.backgroundColor,
@@ -538,7 +519,7 @@ export const NeuralTreeLanding: React.FC<NeuralTreeLandingProps> = ({
       <div className="sticky top-[89px] z-30 flex justify-center px-3 pt-3 pointer-events-none">
         <nav
           aria-label="Neural tree branch links"
-          className="pointer-events-auto inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-slate-200 shadow-xs overflow-x-auto max-w-full"
+          className="pointer-events-auto inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#FBF8F2]/90 backdrop-blur-md border border-[#D6C2AD] shadow-xs overflow-x-auto max-w-full"
         >
           {anchorLinks.map((item) => (
             <a
@@ -548,7 +529,7 @@ export const NeuralTreeLanding: React.FC<NeuralTreeLandingProps> = ({
                 e.preventDefault();
                 scrollToAnchor(item.id, item.progress);
               }}
-              className="px-3 py-1 rounded-full text-xs font-semibold text-slate-600 hover:text-[#3B5DBF] hover:bg-[#D6EFFA] transition-colors whitespace-nowrap shrink-0"
+              className="px-3 py-1 rounded-full text-xs font-semibold text-[#52382C] hover:text-[#52382C] hover:bg-[#EFE4D6] transition-colors whitespace-nowrap shrink-0"
             >
               {item.label}
             </a>
@@ -582,14 +563,14 @@ export const NeuralTreeLanding: React.FC<NeuralTreeLandingProps> = ({
                 id="brain-top"
                 className="absolute inset-x-0 top-[22.8%] flex flex-col items-center text-center px-4 pointer-events-none z-20"
               >
-                <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-mono font-bold bg-[#D6EFFA] text-[#2C489D] border border-[#93C5FD] mb-2.5">
-                  <Brain className="w-4 h-4 text-[#3B5DBF]" />
+                <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-mono font-bold bg-[#EFE4D6] text-[#38251E] border border-[#93C5FD] mb-2.5">
+                  <Brain className="w-4 h-4 text-[#52382C]" />
                   <span>{NEURAL_BRAIN_INTRO.badge}</span>
                 </div>
-                <h2 className="text-2xl lg:text-3xl font-bold text-slate-900 tracking-tight">
+                <h2 className="text-2xl lg:text-3xl font-bold text-[#38251E] tracking-tight">
                   {NEURAL_BRAIN_INTRO.title}
                 </h2>
-                <p className="text-sm lg:text-base text-slate-600 mt-1.5 flex items-center gap-2">
+                <p className="text-sm lg:text-base text-[#52382C] mt-1.5 flex items-center gap-2">
                   <span>{NEURAL_BRAIN_INTRO.subtitle}</span>
                   <ArrowDown className="w-4 h-4 text-[#5B7AD1] animate-bounce" />
                 </p>
@@ -601,74 +582,10 @@ export const NeuralTreeLanding: React.FC<NeuralTreeLandingProps> = ({
                 className="w-full h-full overflow-visible pointer-events-none relative z-10"
                 aria-hidden="true"
               >
-                {/* Stage 1 & 2: Large Hand-Drawn Doodle Brain */}
+                {/* Stage 1 & 2: Coronal Brain & Branching Neuronal Projections */}
                 <g ref={desktopBrainGroupRef}>
-                  {/* Soft Periwinkle Offset Doodle Shadow (Playful Flat Depth) */}
-                  <g transform="translate(8, 10)" opacity="0.75">
-                    <path
-                      d={DESKTOP_BRAIN_LOBE_PATHS[0]}
-                      fill={NEURAL_TREE_CONFIG.colors.doodleShadow}
-                    />
-                    <path
-                      d={DESKTOP_BRAIN_LOBE_PATHS[1]}
-                      fill={NEURAL_TREE_CONFIG.colors.doodleShadow}
-                    />
-                  </g>
-
-                  {/* Soft Doodle Brain Lobes & Cerebellum */}
-                  {DESKTOP_BRAIN_LOBE_PATHS.map((d, idx) => (
-                    <path
-                      key={`dt-lobe-${idx}`}
-                      ref={(el) => {
-                        desktopBrainLobeRefs.current[idx] = el;
-                      }}
-                      d={d}
-                      pathLength={1}
-                      fill={
-                        idx < 2
-                          ? NEURAL_TREE_CONFIG.colors.doodleFill
-                          : idx < 4
-                            ? NEURAL_TREE_CONFIG.colors.cerebellumFill
-                            : NEURAL_TREE_CONFIG.colors.doodleFill
-                      }
-                      stroke={idx < 2 ? NEURAL_TREE_CONFIG.colors.trunkPrimary : '#7C96DE'}
-                      strokeWidth={idx < 2 ? 3.2 : 2.5}
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      style={{ strokeDasharray: 1, strokeDashoffset: 0.35 }}
-                    />
-                  ))}
-
-                  {/* Cortical Gyri / Sulci Doodle Folds */}
-                  {DESKTOP_BRAIN_GYRI_DOODLES.map((d, idx) => (
-                    <path
-                      key={`dt-gyri-${idx}`}
-                      ref={(el) => {
-                        desktopBrainGyriRefs.current[idx] = el;
-                      }}
-                      d={d}
-                      pathLength={1}
-                      fill="none"
-                      stroke={idx % 2 === 0 ? '#7C96DE' : NEURAL_TREE_CONFIG.colors.twigStroke}
-                      strokeWidth={idx === 0 ? 2.4 : 2.1}
-                      strokeLinecap="round"
-                      style={{ strokeDasharray: 1, strokeDashoffset: 0.7 }}
-                    />
-                  ))}
-
-                  {/* Playful Synaptic Doodle Sparks around the Brain */}
-                  <g ref={desktopBrainSparkRef} style={{ opacity: 0.2 }}>
-                    <circle cx="308" cy="118" r="6" fill="none" stroke="#7CC6EE" strokeWidth="2.2" />
-                    <circle cx="696" cy="128" r="5" fill="#D6EFFA" stroke="#7C96DE" strokeWidth="2" />
-                    <circle cx="312" cy="248" r="4" fill="#BAE6FD" />
-                    <circle cx="688" cy="244" r="7" fill="none" stroke="#A5B4FC" strokeWidth="2.2" />
-                    {/* Little doodle 4-point synaptic stars */}
-                    <path d="M 355 72 Q 355 82 365 82 Q 355 82 355 92 Q 355 82 345 82 Q 355 82 355 72 Z" fill="#7CC6EE" />
-                    <path d="M 652 76 Q 652 84 660 84 Q 652 84 652 92 Q 652 84 644 84 Q 652 84 652 76 Z" fill="#A5B4FC" />
-                    {/* Subtle signal arc doodles */}
-                    <path d="M 294 176 C 288 160, 292 146, 302 138" fill="none" stroke="#A5B4FC" strokeWidth="2" strokeDasharray="4 5" strokeLinecap="round" />
-                    <path d="M 706 176 C 712 160, 708 146, 698 138" fill="none" stroke="#7CC6EE" strokeWidth="2" strokeDasharray="4 5" strokeLinecap="round" />
-                  </g>
+                  <CoronalBrainVisual cx={500} cy={205} scale={1.15} />
+                  <g ref={desktopBrainSparkRef} style={{ opacity: 0.25 }} />
                 </g>
 
                 {/* Stage 3: Main Brainstem / Spine Trunk (Soft Solid Colors) */}
@@ -776,7 +693,7 @@ export const NeuralTreeLanding: React.FC<NeuralTreeLandingProps> = ({
                     ref={(el) => {
                       desktopCardRefs.current[idx] = el;
                     }}
-                    className={`absolute z-20 w-[34%] max-w-[345px] p-5 sm:p-6 rounded-2xl border border-slate-200 bg-white/95 backdrop-blur-xs shadow-sm will-change-transform ${
+                    className={`absolute z-20 w-[34%] max-w-[345px] p-5 sm:p-6 rounded-2xl border border-[#D6C2AD] bg-[#FBF8F2]/95 backdrop-blur-xs shadow-sm will-change-transform ${
                       isLeft ? 'right-[65%] text-right' : 'left-[65%] text-left'
                     }`}
                     style={{
@@ -786,19 +703,19 @@ export const NeuralTreeLanding: React.FC<NeuralTreeLandingProps> = ({
                       pointerEvents: 'none',
                     }}
                   >
-                    <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#3B5DBF] bg-[#EBF5FC] border border-[#BFDBFE] px-2.5 py-0.5 rounded-full inline-block">
+                    <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#52382C] bg-[#EBF5FC] border border-[#BFDBFE] px-2.5 py-0.5 rounded-full inline-block">
                       {branch.eyebrow}
                     </span>
-                    <h3 className="text-lg lg:text-xl font-bold text-slate-900 mt-2.5 leading-snug">
+                    <h3 className="text-lg lg:text-xl font-bold text-[#38251E] mt-2.5 leading-snug">
                       {branch.title}
                     </h3>
-                    <p className="text-sm text-slate-600 mt-2 leading-relaxed">
+                    <p className="text-sm text-[#52382C] mt-2 leading-relaxed">
                       {branch.description}
                     </p>
                     <div className={`mt-3.5 flex ${isLeft ? 'justify-end' : 'justify-start'}`}>
                       <button
                         onClick={() => onOpenWorkbench(branch.targetTab)}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#D6EFFA] hover:bg-sky-200 text-[#1e3a8a] border border-sky-300 transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#EFE4D6] hover:bg-sky-200 text-[#1e3a8a] border border-sky-300 transition-colors cursor-pointer"
                       >
                         <span>{branch.ctaLabel}</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -812,7 +729,7 @@ export const NeuralTreeLanding: React.FC<NeuralTreeLandingProps> = ({
               <div
                 id={NEURAL_FINAL_CTA.id}
                 ref={desktopCtaRef}
-                className="absolute z-20 left-1/2 w-[90%] max-w-xl p-8 rounded-3xl border border-slate-200 bg-white shadow-sm text-center space-y-4 will-change-transform"
+                className="absolute z-20 left-1/2 w-[90%] max-w-xl p-8 rounded-3xl border border-[#D6C2AD] bg-[#FBF8F2] shadow-sm text-center space-y-4 will-change-transform"
                 style={{
                   top: '87.5%',
                   opacity: 0,
@@ -820,15 +737,15 @@ export const NeuralTreeLanding: React.FC<NeuralTreeLandingProps> = ({
                   pointerEvents: 'none',
                 }}
               >
-                <h2 className="text-2xl lg:text-3xl font-bold text-slate-900 tracking-tight">
+                <h2 className="text-2xl lg:text-3xl font-bold text-[#38251E] tracking-tight">
                   {NEURAL_FINAL_CTA.title}
                 </h2>
-                <p className="text-sm text-slate-600 leading-relaxed">
+                <p className="text-sm text-[#52382C] leading-relaxed">
                   {NEURAL_FINAL_CTA.description}
                 </p>
                 <button
                   onClick={() => onOpenWorkbench('overview')}
-                  className="px-8 py-4 rounded-2xl font-bold text-sm text-white bg-[#3B5DBF] hover:opacity-95 transition-opacity cursor-pointer shadow-sm"
+                  className="px-8 py-4 rounded-2xl font-bold text-sm text-white bg-[#52382C] hover:opacity-95 transition-opacity cursor-pointer shadow-sm"
                 >
                   {NEURAL_FINAL_CTA.buttonLabel}
                 </button>
@@ -848,58 +765,10 @@ export const NeuralTreeLanding: React.FC<NeuralTreeLandingProps> = ({
                 className="w-full h-full overflow-visible pointer-events-none relative z-10"
                 aria-hidden="true"
               >
-                {/* Mobile Large Hand-Drawn Doodle Brain */}
+                {/* Mobile Coronal Brain & Branching Neuronal Projections */}
                 <g ref={mobileBrainGroupRef}>
-                  <g transform="translate(6, 8)" opacity="0.75">
-                    <path d={MOBILE_BRAIN_LOBE_PATHS[0]} fill={NEURAL_TREE_CONFIG.colors.doodleShadow} />
-                    <path d={MOBILE_BRAIN_LOBE_PATHS[1]} fill={NEURAL_TREE_CONFIG.colors.doodleShadow} />
-                  </g>
-
-                  {MOBILE_BRAIN_LOBE_PATHS.map((d, idx) => (
-                    <path
-                      key={`mb-lobe-${idx}`}
-                      ref={(el) => {
-                        mobileBrainLobeRefs.current[idx] = el;
-                      }}
-                      d={d}
-                      pathLength={1}
-                      fill={
-                        idx < 2
-                          ? NEURAL_TREE_CONFIG.colors.doodleFill
-                          : idx < 4
-                            ? NEURAL_TREE_CONFIG.colors.cerebellumFill
-                            : NEURAL_TREE_CONFIG.colors.doodleFill
-                      }
-                      stroke={idx < 2 ? NEURAL_TREE_CONFIG.colors.trunkPrimary : '#7C96DE'}
-                      strokeWidth={idx < 2 ? 3 : 2.3}
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      style={{ strokeDasharray: 1, strokeDashoffset: 0.35 }}
-                    />
-                  ))}
-
-                  {MOBILE_BRAIN_GYRI_DOODLES.map((d, idx) => (
-                    <path
-                      key={`mb-gyri-${idx}`}
-                      ref={(el) => {
-                        mobileBrainGyriRefs.current[idx] = el;
-                      }}
-                      d={d}
-                      pathLength={1}
-                      fill="none"
-                      stroke={idx % 2 === 0 ? '#7C96DE' : NEURAL_TREE_CONFIG.colors.twigStroke}
-                      strokeWidth={idx === 0 ? 2.2 : 1.9}
-                      strokeLinecap="round"
-                      style={{ strokeDasharray: 1, strokeDashoffset: 0.7 }}
-                    />
-                  ))}
-
-                  <g ref={mobileBrainSparkRef} style={{ opacity: 0.2 }}>
-                    <circle cx="42" cy="96" r="5" fill="none" stroke="#7CC6EE" strokeWidth="2" />
-                    <circle cx="358" cy="108" r="4.5" fill="#D6EFFA" stroke="#7C96DE" strokeWidth="1.8" />
-                    <circle cx="44" cy="218" r="3.5" fill="#BAE6FD" />
-                    <circle cx="354" cy="214" r="5.5" fill="none" stroke="#A5B4FC" strokeWidth="2" />
-                  </g>
+                  <CoronalBrainVisual cx={200} cy={175} scale={0.82} />
+                  <g ref={mobileBrainSparkRef} style={{ opacity: 0.25 }} />
                 </g>
 
                 {MOBILE_TRUNK_PATHS.map((d, idx) => (
@@ -1002,7 +871,7 @@ export const NeuralTreeLanding: React.FC<NeuralTreeLandingProps> = ({
                     ref={(el) => {
                       mobileCardRefs.current[idx] = el;
                     }}
-                    className="absolute z-20 left-[26.5%] right-1 p-4 rounded-2xl border border-slate-200 bg-white/95 backdrop-blur-xs shadow-sm will-change-transform"
+                    className="absolute z-20 left-[26.5%] right-1 p-4 rounded-2xl border border-[#D6C2AD] bg-[#FBF8F2]/95 backdrop-blur-xs shadow-sm will-change-transform"
                     style={{
                       top: `${topPct}%`,
                       opacity: 0,
@@ -1010,18 +879,18 @@ export const NeuralTreeLanding: React.FC<NeuralTreeLandingProps> = ({
                       pointerEvents: 'none',
                     }}
                   >
-                    <span className="text-[10.5px] font-mono font-bold uppercase tracking-wider text-[#3B5DBF] block">
+                    <span className="text-[10.5px] font-mono font-bold uppercase tracking-wider text-[#52382C] block">
                       {branch.eyebrow}
                     </span>
-                    <h3 className="text-base font-bold text-slate-900 mt-1 leading-snug">
+                    <h3 className="text-base font-bold text-[#38251E] mt-1 leading-snug">
                       {branch.title}
                     </h3>
-                    <p className="text-xs text-slate-600 mt-1.5 leading-relaxed line-clamp-3">
+                    <p className="text-xs text-[#52382C] mt-1.5 leading-relaxed line-clamp-3">
                       {branch.description}
                     </p>
                     <button
                       onClick={() => onOpenWorkbench(branch.targetTab)}
-                      className="mt-2.5 inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-[11px] font-bold bg-[#D6EFFA] text-[#1e3a8a] border border-sky-300 cursor-pointer"
+                      className="mt-2.5 inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-[11px] font-bold bg-[#EFE4D6] text-[#1e3a8a] border border-sky-300 cursor-pointer"
                     >
                       <span>{branch.ctaLabel}</span>
                       <ArrowRight className="w-3 h-3" />
@@ -1033,7 +902,7 @@ export const NeuralTreeLanding: React.FC<NeuralTreeLandingProps> = ({
               {/* Mobile Final CTA */}
               <div
                 ref={mobileCtaRef}
-                className="absolute z-20 left-2 right-2 p-5 rounded-2xl border border-slate-200 bg-white shadow-sm text-center space-y-3 will-change-transform"
+                className="absolute z-20 left-2 right-2 p-5 rounded-2xl border border-[#D6C2AD] bg-[#FBF8F2] shadow-sm text-center space-y-3 will-change-transform"
                 style={{
                   top: '87.5%',
                   opacity: 0,
@@ -1041,13 +910,13 @@ export const NeuralTreeLanding: React.FC<NeuralTreeLandingProps> = ({
                   pointerEvents: 'none',
                 }}
               >
-                <h2 className="text-xl font-bold text-slate-900">{NEURAL_FINAL_CTA.title}</h2>
-                <p className="text-xs text-slate-600 leading-relaxed">
+                <h2 className="text-xl font-bold text-[#38251E]">{NEURAL_FINAL_CTA.title}</h2>
+                <p className="text-xs text-[#52382C] leading-relaxed">
                   {NEURAL_FINAL_CTA.description}
                 </p>
                 <button
                   onClick={() => onOpenWorkbench('overview')}
-                  className="w-full py-3 rounded-xl font-bold text-xs text-white bg-[#3B5DBF] cursor-pointer"
+                  className="w-full py-3 rounded-xl font-bold text-xs text-white bg-[#52382C] cursor-pointer"
                 >
                   {NEURAL_FINAL_CTA.buttonLabel}
                 </button>

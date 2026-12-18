@@ -74,8 +74,8 @@ const RadialGauge: React.FC<{ value: number; max?: number; label: string; colorC
           style={{ transition: 'stroke-dashoffset 0.8s cubic-bezier(0.34, 1.56, 0.64, 1)' }}
         />
       </svg>
-      <span className="text-[10px] font-mono font-bold text-slate-800 -mt-1">{value}</span>
-      <span className="text-[9px] text-slate-500 text-center leading-tight">{label}</span>
+      <span className="text-[10px] font-mono font-bold text-[#38251E] -mt-1">{value}</span>
+      <span className="text-[9px] text-[#795C4A] text-center leading-tight">{label}</span>
     </div>
   );
 };
@@ -94,41 +94,41 @@ const PathwayBar: React.FC<{ pathway: PathwayEffect; animate: boolean }> = ({ pa
   const predictedColor = isDown
     ? 'bg-emerald-500'
     : isUp
-    ? 'bg-violet-500'
+    ? 'bg-[#F5EFE6]0'
     : 'bg-sky-400';
 
   const changeAbs = Math.abs(pathway.predictedActivity - pathway.baselineActivity);
   const changeSign = pathway.predictedActivity > pathway.baselineActivity ? '+' : '-';
 
   const categoryColors: Record<string, string> = {
-    'Amyloidogenesis': 'bg-violet-100 text-violet-800 border-violet-200',
+    'Amyloidogenesis': 'bg-violet-100 text-violet-800 border-[#D6C2AD]',
     'Tauopathy': 'bg-amber-100 text-amber-800 border-amber-200',
     'Neuroinflammation': 'bg-rose-100 text-rose-800 border-rose-200',
-    'Neurotransmission': 'bg-sky-100 text-sky-800 border-sky-200',
+    'Neurotransmission': 'bg-[#EFE4D6] text-sky-800 border-[#D6C2AD]',
     'Bioenergetics': 'bg-emerald-100 text-emerald-800 border-emerald-200',
     'Innate Immunity': 'bg-orange-100 text-orange-800 border-orange-200',
-    'Neuroplasticity': 'bg-indigo-100 text-indigo-800 border-indigo-200',
+    'Neuroplasticity': 'bg-[#EFE4D6] text-indigo-800 border-[#D6C2AD]',
   };
 
   return (
-    <div className="space-y-2 p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-slate-300 transition-colors">
+    <div className="space-y-2 p-4 rounded-xl bg-[#F5EFE6] border border-[#D6C2AD] hover:border-[#B79A70] transition-colors">
       <div className="flex items-center justify-between flex-wrap gap-2">
         <div className="flex items-center gap-2 flex-wrap">
-          <span className={`text-[10px] font-semibold px-2 py-0.5 rounded border ${categoryColors[pathway.category] || 'bg-slate-100 text-slate-700 border-slate-200'}`}>
+          <span className={`text-[10px] font-semibold px-2 py-0.5 rounded border ${categoryColors[pathway.category] || 'bg-[#EFE4D6] text-[#52382C] border-[#D6C2AD]'}`}>
             {pathway.category}
           </span>
-          <span className="text-xs font-bold text-slate-800">{pathway.pathwayName}</span>
+          <span className="text-xs font-bold text-[#38251E]">{pathway.pathwayName}</span>
         </div>
         <div className="flex items-center gap-2 text-[11px]">
-          <span className={`font-mono font-bold ${isDown ? 'text-emerald-700' : 'text-violet-700'}`}>
+          <span className={`font-mono font-bold ${isDown ? 'text-emerald-700' : 'text-[#52382C]'}`}>
             {changeSign}{changeAbs}%
           </span>
-          <span className="text-slate-400">·</span>
-          <span className="text-slate-500">{Math.round(pathway.confidence * 100)}% confidence</span>
+          <span className="text-[#A58A76]">·</span>
+          <span className="text-[#795C4A]">{Math.round(pathway.confidence * 100)}% confidence</span>
         </div>
       </div>
       <div className="flex items-center gap-3">
-        <span className="text-[10px] font-mono text-slate-400 w-10 text-right shrink-0">
+        <span className="text-[10px] font-mono text-[#A58A76] w-10 text-right shrink-0">
           {pathway.baselineActivity}%
         </span>
         <div className="relative flex-1 h-3 bg-slate-200 rounded-full overflow-hidden">
@@ -141,17 +141,17 @@ const PathwayBar: React.FC<{ pathway: PathwayEffect; animate: boolean }> = ({ pa
             style={{ width: `${rendered ? pathway.predictedActivity : pathway.baselineActivity}%` }}
           />
         </div>
-        <span className="text-[10px] font-mono text-slate-600 font-bold w-10 shrink-0">
+        <span className="text-[10px] font-mono text-[#52382C] font-bold w-10 shrink-0">
           → {pathway.predictedActivity}%
         </span>
       </div>
-      <div className="flex items-start gap-1.5 text-[11px] text-slate-500 leading-relaxed pt-0.5">
-        <Info className="w-3 h-3 shrink-0 mt-0.5 text-slate-400" />
+      <div className="flex items-start gap-1.5 text-[11px] text-[#795C4A] leading-relaxed pt-0.5">
+        <Info className="w-3 h-3 shrink-0 mt-0.5 text-[#A58A76]" />
         <span>{pathway.mechanisticNote}</span>
       </div>
       <div className="flex flex-wrap gap-1 pt-0.5">
         {pathway.genesAffected.slice(0, 5).map(g => (
-          <span key={g} className="text-[9px] font-mono px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-600">{g}</span>
+          <span key={g} className="text-[9px] font-mono px-1.5 py-0.5 bg-[#FBF8F2] border border-[#D6C2AD] rounded text-[#52382C]">{g}</span>
         ))}
       </div>
     </div>
@@ -172,17 +172,17 @@ const BiomarkerCard: React.FC<{ effect: PatientContextualEffect; animate: boolea
     ? <TrendingUp className="w-3.5 h-3.5 text-emerald-600" />
     : isWorsen
     ? <TrendingDown className="w-3.5 h-3.5 text-rose-600" />
-    : <Minus className="w-3.5 h-3.5 text-slate-400" />;
+    : <Minus className="w-3.5 h-3.5 text-[#A58A76]" />;
 
   const changeStr = effect.predictedChange > 0
     ? `+${effect.predictedChange}`
     : `${effect.predictedChange}`;
 
-  const changeColor = isImprove ? 'text-emerald-700' : isWorsen ? 'text-rose-700' : 'text-slate-500';
+  const changeColor = isImprove ? 'text-emerald-700' : isWorsen ? 'text-rose-700' : 'text-[#795C4A]';
 
   const domainColors: Record<string, string> = {
-    'CSF Biomarker': 'bg-violet-50 border-violet-200',
-    'Neuroimaging': 'bg-sky-50 border-sky-200',
+    'CSF Biomarker': 'bg-[#F5EFE6] border-[#D6C2AD]',
+    'Neuroimaging': 'bg-[#F5EFE6] border-[#D6C2AD]',
     'Cognitive Assessment': 'bg-emerald-50 border-emerald-200',
     'Plasma Biomarker': 'bg-amber-50 border-amber-200',
   };
@@ -190,11 +190,11 @@ const BiomarkerCard: React.FC<{ effect: PatientContextualEffect; animate: boolea
   const confidenceFill = shown ? effect.confidence * 100 : 0;
 
   return (
-    <div className={`p-4 rounded-xl border space-y-3 ${domainColors[effect.domain] || 'bg-slate-50 border-slate-200'}`}>
+    <div className={`p-4 rounded-xl border space-y-3 ${domainColors[effect.domain] || 'bg-[#F5EFE6] border-[#D6C2AD]'}`}>
       <div className="flex items-start justify-between gap-2">
         <div>
-          <div className="text-[9px] font-mono font-bold text-slate-400 uppercase tracking-wider">{effect.domain}</div>
-          <div className="text-xs font-bold text-slate-900 mt-0.5">{effect.biomarkerName}</div>
+          <div className="text-[9px] font-mono font-bold text-[#A58A76] uppercase tracking-wider">{effect.domain}</div>
+          <div className="text-xs font-bold text-[#38251E] mt-0.5">{effect.biomarkerName}</div>
         </div>
         <div className={`flex items-center gap-1 text-xs font-bold ${changeColor}`}>
           {directionIcon}
@@ -204,24 +204,24 @@ const BiomarkerCard: React.FC<{ effect: PatientContextualEffect; animate: boolea
 
       <div className="flex items-center gap-3 text-[11px]">
         <div className="space-y-0.5">
-          <div className="text-slate-400">Baseline</div>
-          <div className="font-mono font-bold text-slate-700">{effect.baselineValue} {effect.unit}</div>
+          <div className="text-[#A58A76]">Baseline</div>
+          <div className="font-mono font-bold text-[#52382C]">{effect.baselineValue} {effect.unit}</div>
         </div>
         <ArrowRight className="w-3.5 h-3.5 text-slate-300 shrink-0" />
         <div className="space-y-0.5">
-          <div className="text-slate-400">Predicted ({effect.timeframeMonths}mo)</div>
-          <div className={`font-mono font-bold ${isImprove ? 'text-emerald-700' : isWorsen ? 'text-rose-700' : 'text-slate-700'}`}>
+          <div className="text-[#A58A76]">Predicted ({effect.timeframeMonths}mo)</div>
+          <div className={`font-mono font-bold ${isImprove ? 'text-emerald-700' : isWorsen ? 'text-rose-700' : 'text-[#52382C]'}`}>
             {effect.predictedValue} {effect.unit}
           </div>
         </div>
       </div>
 
       <div className="space-y-1">
-        <div className="flex justify-between text-[10px] text-slate-400">
+        <div className="flex justify-between text-[10px] text-[#A58A76]">
           <span>Model confidence</span>
           <span className="font-mono font-semibold">{Math.round(effect.confidence * 100)}%</span>
         </div>
-        <div className="h-1.5 bg-white/70 rounded-full overflow-hidden border border-slate-200">
+        <div className="h-1.5 bg-[#FBF8F2]/70 rounded-full overflow-hidden border border-[#D6C2AD]">
           <div
             className="h-full bg-slate-600 rounded-full transition-all duration-700 ease-out"
             style={{ width: `${confidenceFill}%` }}
@@ -241,10 +241,10 @@ const BenefitRiskCard: React.FC<{ item: BenefitRisk }> = ({ item }) => {
   const severityColor = isBenefit
     ? item.severity === 'high' ? 'text-emerald-700 bg-emerald-100 border-emerald-200'
       : item.severity === 'moderate' ? 'text-teal-700 bg-teal-100 border-teal-200'
-      : 'text-sky-700 bg-sky-100 border-sky-200'
+      : 'text-[#52382C] bg-[#EFE4D6] border-[#D6C2AD]'
     : item.severity === 'high' ? 'text-rose-700 bg-rose-100 border-rose-200'
       : item.severity === 'moderate' ? 'text-amber-700 bg-amber-100 border-amber-200'
-      : 'text-slate-600 bg-slate-100 border-slate-200';
+      : 'text-[#52382C] bg-[#EFE4D6] border-[#D6C2AD]';
 
   const borderColor = isBenefit
     ? item.severity === 'high' ? 'border-l-emerald-400' : 'border-l-teal-400'
@@ -253,9 +253,9 @@ const BenefitRiskCard: React.FC<{ item: BenefitRisk }> = ({ item }) => {
   const probPercent = Math.round(item.probability * 100);
 
   return (
-    <div className={`rounded-xl border border-slate-200 border-l-4 ${borderColor} bg-white overflow-hidden`}>
+    <div className={`rounded-xl border border-[#D6C2AD] border-l-4 ${borderColor} bg-[#FBF8F2] overflow-hidden`}>
       <button
-        className="w-full text-left p-4 flex items-start justify-between gap-3 hover:bg-slate-50 transition-colors"
+        className="w-full text-left p-4 flex items-start justify-between gap-3 hover:bg-[#F5EFE6] transition-colors"
         onClick={() => setExpanded(!expanded)}
       >
         <div className="flex items-start gap-3 flex-1 min-w-0">
@@ -267,30 +267,30 @@ const BenefitRiskCard: React.FC<{ item: BenefitRisk }> = ({ item }) => {
           </div>
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="text-xs font-bold text-slate-900">{item.title}</span>
+              <span className="text-xs font-bold text-[#38251E]">{item.title}</span>
               <span className={`text-[9px] font-mono font-bold px-1.5 py-0.5 rounded border ${severityColor}`}>
                 {severityLabel}
               </span>
             </div>
             <div className="flex items-center gap-2 mt-1">
-              <div className="h-1.5 w-24 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+              <div className="h-1.5 w-24 bg-[#EFE4D6] rounded-full overflow-hidden border border-[#D6C2AD]">
                 <div
                   className={`h-full rounded-full ${isBenefit ? 'bg-emerald-500' : 'bg-rose-500'}`}
                   style={{ width: `${probPercent}%` }}
                 />
               </div>
-              <span className="text-[10px] font-mono text-slate-500">{probPercent}% probability</span>
+              <span className="text-[10px] font-mono text-[#795C4A]">{probPercent}% probability</span>
             </div>
           </div>
         </div>
-        <ChevronDown className={`w-4 h-4 text-slate-400 shrink-0 transition-transform ${expanded ? 'rotate-180' : ''}`} />
+        <ChevronDown className={`w-4 h-4 text-[#A58A76] shrink-0 transition-transform ${expanded ? 'rotate-180' : ''}`} />
       </button>
       {expanded && (
-        <div className="px-4 pb-4 space-y-2 border-t border-slate-100 bg-slate-50">
-          <p className="text-xs text-slate-600 leading-relaxed pt-3">{item.description}</p>
+        <div className="px-4 pb-4 space-y-2 border-t border-slate-100 bg-[#F5EFE6]">
+          <p className="text-xs text-[#52382C] leading-relaxed pt-3">{item.description}</p>
           <div className="text-[11px] space-y-1">
-            <span className="font-bold text-slate-700 block">Mechanistic Basis:</span>
-            <p className="text-slate-500 leading-relaxed">{item.mechanisticBasis}</p>
+            <span className="font-bold text-[#52382C] block">Mechanistic Basis:</span>
+            <p className="text-[#795C4A] leading-relaxed">{item.mechanisticBasis}</p>
           </div>
           {item.patientSpecificity && (
             <div className="p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-[11px] text-amber-800 flex items-start gap-2">
@@ -308,29 +308,29 @@ const BenefitRiskCard: React.FC<{ item: BenefitRisk }> = ({ item }) => {
 const EvidenceCard: React.FC<{ ev: ScientificEvidence }> = ({ ev }) => {
   const typeColors: Record<string, string> = {
     'RCT': 'bg-emerald-100 text-emerald-800 border-emerald-200',
-    'Phase III Trial': 'bg-violet-100 text-violet-800 border-violet-200',
-    'Meta-analysis': 'bg-sky-100 text-sky-800 border-sky-200',
+    'Phase III Trial': 'bg-violet-100 text-violet-800 border-[#D6C2AD]',
+    'Meta-analysis': 'bg-[#EFE4D6] text-sky-800 border-[#D6C2AD]',
     'Preclinical': 'bg-amber-100 text-amber-800 border-amber-200',
-    'Observational': 'bg-slate-100 text-slate-700 border-slate-200',
+    'Observational': 'bg-[#EFE4D6] text-[#52382C] border-[#D6C2AD]',
     'Mechanistic Study': 'bg-rose-100 text-rose-800 border-rose-200',
   };
 
   return (
-    <div className="p-4 rounded-xl bg-white border border-slate-200 space-y-2.5 hover:border-slate-300 transition-colors">
+    <div className="p-4 rounded-xl bg-[#FBF8F2] border border-[#D6C2AD] space-y-2.5 hover:border-[#B79A70] transition-colors">
       <div className="flex items-start justify-between gap-3">
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap mb-1">
-            <span className={`text-[9px] font-mono font-bold px-1.5 py-0.5 rounded border ${typeColors[ev.evidenceType] || 'bg-slate-100 text-slate-700 border-slate-200'}`}>
+            <span className={`text-[9px] font-mono font-bold px-1.5 py-0.5 rounded border ${typeColors[ev.evidenceType] || 'bg-[#EFE4D6] text-[#52382C] border-[#D6C2AD]'}`}>
               {ev.evidenceType}
             </span>
             {ev.sampleSize && (
-              <span className="text-[9px] text-slate-400 font-mono">n = {ev.sampleSize.toLocaleString()}</span>
+              <span className="text-[9px] text-[#A58A76] font-mono">n = {ev.sampleSize.toLocaleString()}</span>
             )}
-            <span className="text-[9px] text-slate-400 font-mono">{ev.year}</span>
+            <span className="text-[9px] text-[#A58A76] font-mono">{ev.year}</span>
           </div>
-          <h4 className="text-xs font-bold text-slate-900 leading-snug">{ev.title}</h4>
-          <p className="text-[11px] text-slate-500 mt-0.5">{ev.authors}</p>
-          <p className="text-[11px] italic text-slate-600 font-medium">{ev.journal}</p>
+          <h4 className="text-xs font-bold text-[#38251E] leading-snug">{ev.title}</h4>
+          <p className="text-[11px] text-[#795C4A] mt-0.5">{ev.authors}</p>
+          <p className="text-[11px] italic text-[#52382C] font-medium">{ev.journal}</p>
         </div>
         <div className="flex flex-col items-end gap-1 shrink-0">
           <div className="h-8 w-8 relative">
@@ -340,21 +340,21 @@ const EvidenceCard: React.FC<{ ev: ScientificEvidence }> = ({ ev }) => {
                 strokeDasharray={`${2 * Math.PI * 13 * ev.relevanceScore} ${2 * Math.PI * 13 * (1 - ev.relevanceScore)}`}
                 strokeDashoffset={2 * Math.PI * 13 * 0.25} />
             </svg>
-            <span className="absolute inset-0 flex items-center justify-center text-[8px] font-mono font-bold text-slate-700">
+            <span className="absolute inset-0 flex items-center justify-center text-[8px] font-mono font-bold text-[#52382C]">
               {Math.round(ev.relevanceScore * 100)}
             </span>
           </div>
-          <span className="text-[8px] text-slate-400 text-center leading-tight">relevance</span>
+          <span className="text-[8px] text-[#A58A76] text-center leading-tight">relevance</span>
         </div>
       </div>
-      <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-100 text-[11px] text-slate-700 leading-relaxed">
-        <strong className="text-slate-800">Key Finding: </strong>{ev.keyFinding}
+      <div className="p-2.5 rounded-lg bg-[#F5EFE6] border border-slate-100 text-[11px] text-[#52382C] leading-relaxed">
+        <strong className="text-[#38251E]">Key Finding: </strong>{ev.keyFinding}
       </div>
       <a
         href={`https://doi.org/${ev.doi}`}
         target="_blank"
         rel="noreferrer"
-        className="inline-flex items-center gap-1.5 text-[10px] font-mono text-sky-700 hover:text-sky-900 transition-colors"
+        className="inline-flex items-center gap-1.5 text-[10px] font-mono text-[#52382C] hover:text-sky-900 transition-colors"
       >
         <ExternalLink className="w-3 h-3" />
         DOI: {ev.doi}
@@ -371,21 +371,21 @@ const StepHeader: React.FC<{
   subtitle: string;
   active?: boolean;
 }> = ({ step, icon, title, subtitle, active = false }) => (
-  <div className={`flex items-center gap-3 pb-4 border-b ${active ? 'border-slate-200' : 'border-slate-100'}`}>
+  <div className={`flex items-center gap-3 pb-4 border-b ${active ? 'border-[#D6C2AD]' : 'border-slate-100'}`}>
     <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 border ${
       active
-        ? 'bg-[#3B5DBF] border-[#3B5DBF] text-white shadow-md shadow-blue-200'
-        : 'bg-slate-100 border-slate-200 text-slate-600'
+        ? 'bg-[#52382C] border-[#52382C] text-white shadow-md shadow-blue-200'
+        : 'bg-[#EFE4D6] border-[#D6C2AD] text-[#52382C]'
     }`}>
       {icon}
     </div>
     <div className="flex-1">
       <div className="flex items-center gap-2">
-        <span className="text-[9px] font-mono font-bold text-slate-400 uppercase tracking-widest">Step {step.toString().padStart(2, '0')}</span>
+        <span className="text-[9px] font-mono font-bold text-[#A58A76] uppercase tracking-widest">Step {step.toString().padStart(2, '0')}</span>
       </div>
-      <h2 className="text-sm font-bold text-slate-900 leading-tight">{title}</h2>
+      <h2 className="text-sm font-bold text-[#38251E] leading-tight">{title}</h2>
     </div>
-    <p className="text-[11px] text-slate-500 max-w-xs text-right hidden md:block">{subtitle}</p>
+    <p className="text-[11px] text-[#795C4A] max-w-xs text-right hidden md:block">{subtitle}</p>
   </div>
 );
 
@@ -463,10 +463,10 @@ export const DockingTab: React.FC<DockingTabProps> = ({ state, onOpenGeneModal }
 
   const stageColor: Record<string, string> = {
     'FDA Approved': 'bg-emerald-100 text-emerald-800 border-emerald-200',
-    'Phase III': 'bg-sky-100 text-sky-800 border-sky-200',
-    'Phase II': 'bg-violet-100 text-violet-800 border-violet-200',
+    'Phase III': 'bg-[#EFE4D6] text-sky-800 border-[#D6C2AD]',
+    'Phase II': 'bg-violet-100 text-violet-800 border-[#D6C2AD]',
     'Phase I': 'bg-amber-100 text-amber-800 border-amber-200',
-    'Preclinical': 'bg-slate-100 text-slate-600 border-slate-200',
+    'Preclinical': 'bg-[#EFE4D6] text-[#52382C] border-[#D6C2AD]',
   };
 
   const benefits = benefitsRisks.filter(r => r.type === 'benefit');
@@ -483,11 +483,11 @@ export const DockingTab: React.FC<DockingTabProps> = ({ state, onOpenGeneModal }
   };
 
   const catColor: Record<string, string> = {
-    'Amyloid': 'bg-violet-100 text-violet-700 border-violet-200',
+    'Amyloid': 'bg-violet-100 text-[#52382C] border-[#D6C2AD]',
     'Tau': 'bg-amber-100 text-amber-700 border-amber-200',
     'Neuroinflammation': 'bg-rose-100 text-rose-700 border-rose-200',
-    'Synaptic': 'bg-sky-100 text-sky-700 border-sky-200',
-    'Lipid/ApoE': 'bg-indigo-100 text-indigo-700 border-indigo-200',
+    'Synaptic': 'bg-[#EFE4D6] text-[#52382C] border-[#D6C2AD]',
+    'Lipid/ApoE': 'bg-[#EFE4D6] text-[#52382C] border-[#D6C2AD]',
     'Oxidative Stress': 'bg-orange-100 text-orange-700 border-orange-200',
   };
 
@@ -501,21 +501,21 @@ export const DockingTab: React.FC<DockingTabProps> = ({ state, onOpenGeneModal }
     <div className="space-y-6 max-w-6xl mx-auto pb-20 font-sans">
 
       {/* ── PAGE HEADER ──────────────────────────────────────────────── */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+      <div className="bg-[#FBF8F2] rounded-2xl border border-[#D6C2AD] shadow-xs overflow-hidden">
         <div className="px-6 pt-6 pb-0">
           <div className="flex items-start justify-between flex-wrap gap-4">
             <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-xl bg-[#3B5DBF] flex items-center justify-center shadow-md shadow-blue-200/50">
+              <div className="w-11 h-11 rounded-xl bg-[#52382C] flex items-center justify-center shadow-md shadow-blue-200/50">
                 <FlaskConical className="w-5 h-5 text-white" />
               </div>
               <div>
-                <div className="text-[10px] font-mono font-bold text-[#3B5DBF] uppercase tracking-widest">
+                <div className="text-[10px] font-mono font-bold text-[#52382C] uppercase tracking-widest">
                   NeuroLens Precision Medicine Platform
                 </div>
-                <h1 className="text-xl font-bold text-slate-900 leading-tight tracking-tight">
+                <h1 className="text-xl font-bold text-[#38251E] leading-tight tracking-tight">
                   Therapeutic Response Simulator
                 </h1>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs text-[#795C4A] mt-0.5">
                   Patient-contextualized drug–target interaction modeling · Pathway-level response prediction
                 </p>
               </div>
@@ -524,7 +524,7 @@ export const DockingTab: React.FC<DockingTabProps> = ({ state, onOpenGeneModal }
               <span className="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 text-[10px] font-mono font-bold border border-emerald-200">
                 Multi-target Modeling
               </span>
-              <span className="px-2.5 py-1 rounded-full bg-violet-50 text-violet-800 text-[10px] font-mono font-bold border border-violet-200">
+              <span className="px-2.5 py-1 rounded-full bg-[#F5EFE6] text-violet-800 text-[10px] font-mono font-bold border border-[#D6C2AD]">
                 Pathway Analysis Engine
               </span>
             </div>
@@ -547,14 +547,14 @@ export const DockingTab: React.FC<DockingTabProps> = ({ state, onOpenGeneModal }
               <React.Fragment key={step.label}>
                 <div className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[10px] font-semibold transition-colors ${
                   simulationRan && i > 2
-                    ? 'text-[#3B5DBF] bg-blue-50'
-                    : i <= 2 ? 'text-slate-700 bg-slate-100' : 'text-slate-400'
+                    ? 'text-[#52382C] bg-[#F5EFE6]'
+                    : i <= 2 ? 'text-[#52382C] bg-[#EFE4D6]' : 'text-[#A58A76]'
                 }`}>
                   <step.icon className="w-3 h-3 shrink-0" />
                   <span>{step.label}</span>
                 </div>
                 {i < 7 && (
-                  <ChevronRight className={`w-3 h-3 shrink-0 ${simulationRan && i >= 2 ? 'text-[#3B5DBF]' : 'text-slate-300'}`} />
+                  <ChevronRight className={`w-3 h-3 shrink-0 ${simulationRan && i >= 2 ? 'text-[#52382C]' : 'text-slate-300'}`} />
                 )}
               </React.Fragment>
             ))}
@@ -571,7 +571,7 @@ export const DockingTab: React.FC<DockingTabProps> = ({ state, onOpenGeneModal }
       </div>
 
       {/* ── STEP 1: PATIENT PROFILE ──────────────────────────────────── */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 space-y-5">
+      <div className="bg-[#FBF8F2] rounded-2xl border border-[#D6C2AD] shadow-xs p-6 space-y-5">
         <StepHeader
           step={1}
           icon={<User className="w-4 h-4" />}
@@ -584,12 +584,12 @@ export const DockingTab: React.FC<DockingTabProps> = ({ state, onOpenGeneModal }
           {PATIENT_PROFILES.map(patient => {
             const isSelected = selectedPatientId === patient.id;
             const stageColors: Record<string, string> = {
-              'MCI': 'text-violet-700',
+              'MCI': 'text-[#52382C]',
               'Early AD': 'text-amber-700',
               'Moderate AD': 'text-rose-700',
             };
             const stageBg: Record<string, string> = {
-              'MCI': 'bg-violet-50 border-violet-300',
+              'MCI': 'bg-[#F5EFE6] border-violet-300',
               'Early AD': 'bg-amber-50 border-amber-300',
               'Moderate AD': 'bg-rose-50 border-rose-300',
             };
@@ -600,7 +600,7 @@ export const DockingTab: React.FC<DockingTabProps> = ({ state, onOpenGeneModal }
                 className={`text-left p-4 rounded-xl border-2 transition-all space-y-3 ${
                   isSelected
                     ? `${stageBg[patient.stage]} shadow-md`
-                    : 'border-slate-200 hover:border-slate-300 bg-slate-50'
+                    : 'border-[#D6C2AD] hover:border-[#B79A70] bg-[#F5EFE6]'
                 }`}
               >
                 <div className="flex items-start justify-between gap-2">
@@ -608,30 +608,30 @@ export const DockingTab: React.FC<DockingTabProps> = ({ state, onOpenGeneModal }
                     <div className={`text-[10px] font-mono font-bold uppercase tracking-wider ${stageColors[patient.stage]}`}>
                       {patient.stage}
                     </div>
-                    <div className="text-sm font-bold text-slate-900 mt-0.5 leading-tight">{patient.label}</div>
+                    <div className="text-sm font-bold text-[#38251E] mt-0.5 leading-tight">{patient.label}</div>
                   </div>
                   {isSelected && (
-                    <div className="w-5 h-5 rounded-full bg-[#3B5DBF] flex items-center justify-center shrink-0">
+                    <div className="w-5 h-5 rounded-full bg-[#52382C] flex items-center justify-center shrink-0">
                       <Check className="w-3 h-3 text-white" />
                     </div>
                   )}
                 </div>
                 <div className="grid grid-cols-2 gap-2 text-[10px]">
                   <div className="space-y-0.5">
-                    <div className="text-slate-400">APOE Genotype</div>
-                    <div className="font-mono font-bold text-slate-800">{patient.apoeGenotype}</div>
+                    <div className="text-[#A58A76]">APOE Genotype</div>
+                    <div className="font-mono font-bold text-[#38251E]">{patient.apoeGenotype}</div>
                   </div>
                   <div className="space-y-0.5">
-                    <div className="text-slate-400">MMSE</div>
-                    <div className="font-mono font-bold text-slate-800">{patient.mmseScore}/30</div>
+                    <div className="text-[#A58A76]">MMSE</div>
+                    <div className="font-mono font-bold text-[#38251E]">{patient.mmseScore}/30</div>
                   </div>
                   <div className="space-y-0.5">
-                    <div className="text-slate-400">Age</div>
-                    <div className="font-mono font-bold text-slate-800">{patient.age} yrs</div>
+                    <div className="text-[#A58A76]">Age</div>
+                    <div className="font-mono font-bold text-[#38251E]">{patient.age} yrs</div>
                   </div>
                   <div className="space-y-0.5">
-                    <div className="text-slate-400">Amyloid PET</div>
-                    <div className="font-mono font-bold text-slate-800">{patient.amyloidPETSUVR} SUVR</div>
+                    <div className="text-[#A58A76]">Amyloid PET</div>
+                    <div className="font-mono font-bold text-[#38251E]">{patient.amyloidPETSUVR} SUVR</div>
                   </div>
                 </div>
               </button>
@@ -640,34 +640,34 @@ export const DockingTab: React.FC<DockingTabProps> = ({ state, onOpenGeneModal }
         </div>
 
         {/* Patient Detail */}
-        <div className="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-4">
+        <div className="p-5 rounded-xl bg-[#F5EFE6] border border-[#D6C2AD] space-y-4">
           <div className="flex items-start gap-4 flex-wrap">
             <div className="space-y-1 flex-1 min-w-[240px]">
-              <div className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider">Profile Description</div>
-              <p className="text-xs text-slate-600 leading-relaxed">{selectedPatient.description}</p>
+              <div className="text-[10px] font-mono font-bold text-[#A58A76] uppercase tracking-wider">Profile Description</div>
+              <p className="text-xs text-[#52382C] leading-relaxed">{selectedPatient.description}</p>
             </div>
             <div className="space-y-2 shrink-0">
-              <div className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider">CSF Biomarkers</div>
+              <div className="text-[10px] font-mono font-bold text-[#A58A76] uppercase tracking-wider">CSF Biomarkers</div>
               <div className="grid grid-cols-3 gap-2 text-[10px]">
-                <div className="bg-white rounded-lg border border-slate-200 p-2 text-center">
-                  <div className="font-mono font-bold text-slate-900">{selectedPatient.csfAbeta42}</div>
-                  <div className="text-slate-500">CSF Aβ42 (pg/mL)</div>
+                <div className="bg-[#FBF8F2] rounded-lg border border-[#D6C2AD] p-2 text-center">
+                  <div className="font-mono font-bold text-[#38251E]">{selectedPatient.csfAbeta42}</div>
+                  <div className="text-[#795C4A]">CSF Aβ42 (pg/mL)</div>
                 </div>
-                <div className="bg-white rounded-lg border border-slate-200 p-2 text-center">
-                  <div className="font-mono font-bold text-slate-900">{selectedPatient.csfTau}</div>
-                  <div className="text-slate-500">Total Tau (pg/mL)</div>
+                <div className="bg-[#FBF8F2] rounded-lg border border-[#D6C2AD] p-2 text-center">
+                  <div className="font-mono font-bold text-[#38251E]">{selectedPatient.csfTau}</div>
+                  <div className="text-[#795C4A]">Total Tau (pg/mL)</div>
                 </div>
-                <div className="bg-white rounded-lg border border-slate-200 p-2 text-center">
-                  <div className="font-mono font-bold text-slate-900">{selectedPatient.csfPTau181}</div>
-                  <div className="text-slate-500">pTau-181 (pg/mL)</div>
+                <div className="bg-[#FBF8F2] rounded-lg border border-[#D6C2AD] p-2 text-center">
+                  <div className="font-mono font-bold text-[#38251E]">{selectedPatient.csfPTau181}</div>
+                  <div className="text-[#795C4A]">pTau-181 (pg/mL)</div>
                 </div>
               </div>
             </div>
           </div>
           <div className="flex flex-wrap gap-1.5">
             {selectedPatient.keyFeatures.map(f => (
-              <span key={f} className="inline-flex items-center gap-1 text-[10px] px-2 py-1 bg-white border border-slate-200 rounded-lg text-slate-700 font-medium">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#3B5DBF] shrink-0" />
+              <span key={f} className="inline-flex items-center gap-1 text-[10px] px-2 py-1 bg-[#FBF8F2] border border-[#D6C2AD] rounded-lg text-[#52382C] font-medium">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#52382C] shrink-0" />
                 {f}
               </span>
             ))}
@@ -676,7 +676,7 @@ export const DockingTab: React.FC<DockingTabProps> = ({ state, onOpenGeneModal }
       </div>
 
       {/* ── STEP 2: BIOLOGICAL FACTORS ──────────────────────────────── */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 space-y-5">
+      <div className="bg-[#FBF8F2] rounded-2xl border border-[#D6C2AD] shadow-xs p-6 space-y-5">
         <StepHeader
           step={2}
           icon={<Brain className="w-4 h-4" />}
@@ -687,7 +687,7 @@ export const DockingTab: React.FC<DockingTabProps> = ({ state, onOpenGeneModal }
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {biologicalFactors.map(factor => (
-            <div key={factor.id} className={`p-4 rounded-xl border space-y-3 ${catColor[factor.category]?.replace('text-', 'border-').split(' ')[0] || 'border-slate-200'} bg-white border`}>
+            <div key={factor.id} className={`p-4 rounded-xl border space-y-3 ${catColor[factor.category]?.replace('text-', 'border-').split(' ')[0] || 'border-[#D6C2AD]'} bg-[#FBF8F2] border`}>
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <span className={`flex items-center gap-1 text-[10px] font-mono font-bold px-2 py-0.5 rounded border ${catColor[factor.category]}`}>
@@ -695,20 +695,20 @@ export const DockingTab: React.FC<DockingTabProps> = ({ state, onOpenGeneModal }
                   </span>
                 </div>
                 <div className="flex items-center gap-1.5 text-[10px]">
-                  <span className="text-slate-500 font-mono">Severity:</span>
-                  <span className={`font-mono font-bold ${factor.severity >= 80 ? 'text-rose-700' : factor.severity >= 60 ? 'text-amber-700' : 'text-slate-700'}`}>
+                  <span className="text-[#795C4A] font-mono">Severity:</span>
+                  <span className={`font-mono font-bold ${factor.severity >= 80 ? 'text-rose-700' : factor.severity >= 60 ? 'text-amber-700' : 'text-[#52382C]'}`}>
                     {factor.severity}/100
                   </span>
                 </div>
               </div>
               <div>
-                <h3 className="text-xs font-bold text-slate-900">{factor.name}</h3>
-                <p className="text-[11px] text-slate-500 mt-1 leading-relaxed">{factor.description}</p>
+                <h3 className="text-xs font-bold text-[#38251E]">{factor.name}</h3>
+                <p className="text-[11px] text-[#795C4A] mt-1 leading-relaxed">{factor.description}</p>
               </div>
-              <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div className="h-2 bg-[#EFE4D6] rounded-full overflow-hidden">
                 <div
                   className={`h-full rounded-full transition-all duration-1000 ${
-                    factor.severity >= 80 ? 'bg-rose-500' : factor.severity >= 60 ? 'bg-amber-500' : 'bg-sky-500'
+                    factor.severity >= 80 ? 'bg-rose-500' : factor.severity >= 60 ? 'bg-amber-500' : 'bg-[#F5EFE6]0'
                   }`}
                   style={{ width: `${factor.severity}%` }}
                 />
@@ -719,13 +719,13 @@ export const DockingTab: React.FC<DockingTabProps> = ({ state, onOpenGeneModal }
                     <button
                       key={g}
                       onClick={() => onOpenGeneModal?.(g)}
-                      className="px-1.5 py-0.5 font-mono bg-white border border-slate-200 rounded text-slate-700 hover:bg-slate-100 hover:border-slate-300 transition-colors"
+                      className="px-1.5 py-0.5 font-mono bg-[#FBF8F2] border border-[#D6C2AD] rounded text-[#52382C] hover:bg-[#EFE4D6] hover:border-[#B79A70] transition-colors"
                     >
                       {g}
                     </button>
                   ))}
                 </div>
-                <p className="text-slate-500 italic">{factor.clinicalCorrelate}</p>
+                <p className="text-[#795C4A] italic">{factor.clinicalCorrelate}</p>
               </div>
             </div>
           ))}
@@ -733,7 +733,7 @@ export const DockingTab: React.FC<DockingTabProps> = ({ state, onOpenGeneModal }
       </div>
 
       {/* ── STEP 3: THERAPEUTIC OPTIONS ──────────────────────────────── */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 space-y-5">
+      <div className="bg-[#FBF8F2] rounded-2xl border border-[#D6C2AD] shadow-xs p-6 space-y-5">
         <StepHeader
           step={3}
           icon={<FlaskConical className="w-4 h-4" />}
@@ -742,8 +742,8 @@ export const DockingTab: React.FC<DockingTabProps> = ({ state, onOpenGeneModal }
           active
         />
 
-        <div className="p-3 rounded-xl bg-blue-50 border border-blue-100 text-[11px] text-blue-800 flex items-center gap-2">
-          <Sparkles className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+        <div className="p-3 rounded-xl bg-[#F5EFE6] border border-blue-100 text-[11px] text-blue-800 flex items-center gap-2">
+          <Sparkles className="w-3.5 h-3.5 text-[#795C4A] shrink-0" />
           <span>Select any combination of compounds to simulate a polypharmacy regimen. Multi-target approaches model synergistic and additive pathway effects.</span>
         </div>
 
@@ -757,7 +757,7 @@ export const DockingTab: React.FC<DockingTabProps> = ({ state, onOpenGeneModal }
                 className={`text-left p-4 rounded-xl border-2 transition-all space-y-3 group ${
                   isSelected
                     ? `${compound.colorScheme.bg} ${compound.colorScheme.border} shadow-md`
-                    : 'border-slate-200 hover:border-slate-300 bg-white'
+                    : 'border-[#D6C2AD] hover:border-[#B79A70] bg-[#FBF8F2]'
                 }`}
               >
                 <div className="flex items-start justify-between gap-2">
@@ -765,25 +765,25 @@ export const DockingTab: React.FC<DockingTabProps> = ({ state, onOpenGeneModal }
                     <div className={`inline-flex items-center gap-1 text-[9px] font-mono font-bold px-2 py-0.5 rounded border ${stageColor[compound.clinicalStage]}`}>
                       {compound.clinicalStage}
                     </div>
-                    <h3 className={`text-sm font-bold mt-1 ${isSelected ? compound.colorScheme.text : 'text-slate-900'}`}>
+                    <h3 className={`text-sm font-bold mt-1 ${isSelected ? compound.colorScheme.text : 'text-[#38251E]'}`}>
                       {compound.name}
                     </h3>
-                    <p className="text-[10px] text-slate-500">{compound.class}</p>
+                    <p className="text-[10px] text-[#795C4A]">{compound.class}</p>
                   </div>
                   <div className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 border-2 transition-colors ${
                     isSelected
                       ? `${compound.colorScheme.accent} border-transparent`
-                      : 'border-slate-300 group-hover:border-slate-400'
+                      : 'border-[#B79A70] group-hover:border-slate-400'
                   }`}>
                     {isSelected && <Check className="w-3 h-3 text-white" />}
                   </div>
                 </div>
 
-                <p className="text-[10px] text-slate-600 leading-relaxed">{compound.tagline}</p>
+                <p className="text-[10px] text-[#52382C] leading-relaxed">{compound.tagline}</p>
 
                 <div className="flex flex-wrap gap-1">
                   {compound.primaryTargets.slice(0, 3).map(t => (
-                    <span key={t} className="text-[9px] font-mono px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-700">
+                    <span key={t} className="text-[9px] font-mono px-1.5 py-0.5 bg-[#FBF8F2] border border-[#D6C2AD] rounded text-[#52382C]">
                       {t}
                     </span>
                   ))}
@@ -792,9 +792,9 @@ export const DockingTab: React.FC<DockingTabProps> = ({ state, onOpenGeneModal }
                 <div className="flex items-center justify-between text-[10px]">
                   <div className="flex items-center gap-1.5">
                     <div className={`w-2 h-2 rounded-full ${compound.bbb ? 'bg-emerald-500' : 'bg-slate-300'}`} />
-                    <span className="text-slate-500">BBB {compound.bbb ? 'Penetrant' : 'Limited'}</span>
+                    <span className="text-[#795C4A]">BBB {compound.bbb ? 'Penetrant' : 'Limited'}</span>
                   </div>
-                  <span className={`font-mono font-bold ${isSelected ? compound.colorScheme.text : 'text-slate-600'}`}>
+                  <span className={`font-mono font-bold ${isSelected ? compound.colorScheme.text : 'text-[#52382C]'}`}>
                     Score: {compound.screeningScore}/100
                   </span>
                 </div>
@@ -805,14 +805,14 @@ export const DockingTab: React.FC<DockingTabProps> = ({ state, onOpenGeneModal }
 
         {/* Simulate Button */}
         <div className={`flex items-center justify-between gap-4 p-4 rounded-xl ${
-          selectedCompoundIds.length > 0 ? 'bg-[#3B5DBF]/5 border border-[#3B5DBF]/20' : 'bg-slate-50 border border-slate-200'
+          selectedCompoundIds.length > 0 ? 'bg-[#52382C]/5 border border-[#52382C]/20' : 'bg-[#F5EFE6] border border-[#D6C2AD]'
         }`}>
           <div>
             {selectedCompoundIds.length === 0 ? (
-              <p className="text-xs text-slate-400">Select at least one compound to run the simulation.</p>
+              <p className="text-xs text-[#A58A76]">Select at least one compound to run the simulation.</p>
             ) : (
               <div className="space-y-1">
-                <p className="text-xs font-bold text-slate-800">
+                <p className="text-xs font-bold text-[#38251E]">
                   {selectedCompoundIds.length} compound{selectedCompoundIds.length > 1 ? 's' : ''} selected
                   {selectedCompoundIds.length > 1 ? ' — combination regimen' : ''}
                 </p>
@@ -829,7 +829,7 @@ export const DockingTab: React.FC<DockingTabProps> = ({ state, onOpenGeneModal }
           <button
             onClick={handleRunSimulation}
             disabled={selectedCompoundIds.length === 0 || isSimulating}
-            className="flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold transition-all disabled:opacity-40 disabled:cursor-not-allowed bg-[#3B5DBF] hover:bg-[#2C489D] text-white shadow-md shadow-blue-200 active:scale-95"
+            className="flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold transition-all disabled:opacity-40 disabled:cursor-not-allowed bg-[#52382C] hover:bg-[#2C489D] text-white shadow-md shadow-blue-200 active:scale-95"
           >
             {isSimulating ? (
               <>
@@ -851,7 +851,7 @@ export const DockingTab: React.FC<DockingTabProps> = ({ state, onOpenGeneModal }
         <div ref={resultsRef} className="space-y-6 animate-fade-in">
 
           {/* ── STEP 4: DRUG–TARGET INTERACTION ──────────────────────── */}
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 space-y-5">
+          <div className="bg-[#FBF8F2] rounded-2xl border border-[#D6C2AD] shadow-xs p-6 space-y-5">
             <StepHeader
               step={4}
               icon={<Target className="w-4 h-4" />}
@@ -868,23 +868,23 @@ export const DockingTab: React.FC<DockingTabProps> = ({ state, onOpenGeneModal }
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         <h3 className={`text-sm font-bold ${compound.colorScheme.text}`}>{compound.name}</h3>
-                        <p className="text-[11px] text-slate-500 mt-0.5">{compound.class}</p>
+                        <p className="text-[11px] text-[#795C4A] mt-0.5">{compound.class}</p>
                       </div>
                       <div className="flex flex-col items-end gap-1">
                         <span className={`text-[9px] font-mono font-bold px-2 py-0.5 rounded border ${stageColor[compound.clinicalStage]}`}>
                           {compound.clinicalStage}
                         </span>
-                        <span className="text-[10px] font-mono text-slate-500">
+                        <span className="text-[10px] font-mono text-[#795C4A]">
                           t½ {compound.halfLifeHours}h
                         </span>
                       </div>
                     </div>
 
-                    <p className="text-[11px] text-slate-600 leading-relaxed">{compound.mechanism}</p>
+                    <p className="text-[11px] text-[#52382C] leading-relaxed">{compound.mechanism}</p>
 
                     {/* Binding Energy Bars */}
                     <div className="space-y-2">
-                      <div className="text-[10px] font-mono font-bold text-slate-500 uppercase tracking-wider">
+                      <div className="text-[10px] font-mono font-bold text-[#795C4A] uppercase tracking-wider">
                         Binding Affinity (AutoDock Vina kcal/mol)
                       </div>
                       {bindings.map(([target, energy]) => {
@@ -898,9 +898,9 @@ export const DockingTab: React.FC<DockingTabProps> = ({ state, onOpenGeneModal }
                               >
                                 {target}
                               </button>
-                              <span className="font-mono font-bold text-slate-700">{energy} kcal/mol</span>
+                              <span className="font-mono font-bold text-[#52382C]">{energy} kcal/mol</span>
                             </div>
-                            <div className="h-2 bg-white/60 rounded-full overflow-hidden border border-slate-200">
+                            <div className="h-2 bg-[#FBF8F2]/60 rounded-full overflow-hidden border border-[#D6C2AD]">
                               <div
                                 className={`h-full rounded-full ${compound.colorScheme.accent}`}
                                 style={{ width: `${normalized}%`, transition: 'width 0.8s cubic-bezier(0.34, 1.56, 0.64, 1)' }}
@@ -914,46 +914,46 @@ export const DockingTab: React.FC<DockingTabProps> = ({ state, onOpenGeneModal }
                     {/* Properties Grid */}
                     <div className="grid grid-cols-3 gap-2 text-[10px] pt-1">
                       {compound.lipinskiPass !== undefined && (
-                        <div className="bg-white/60 rounded-lg p-2 text-center space-y-0.5">
+                        <div className="bg-[#FBF8F2]/60 rounded-lg p-2 text-center space-y-0.5">
                           <div className={`font-bold ${compound.lipinskiPass ? 'text-emerald-700' : 'text-rose-700'}`}>
                             {compound.lipinskiPass ? 'PASS' : 'FAIL'}
                           </div>
-                          <div className="text-slate-400">Lipinski Ro5</div>
+                          <div className="text-[#A58A76]">Lipinski Ro5</div>
                         </div>
                       )}
-                      <div className="bg-white/60 rounded-lg p-2 text-center space-y-0.5">
-                        <div className={`font-bold ${compound.bbb ? 'text-emerald-700' : 'text-slate-600'}`}>
+                      <div className="bg-[#FBF8F2]/60 rounded-lg p-2 text-center space-y-0.5">
+                        <div className={`font-bold ${compound.bbb ? 'text-emerald-700' : 'text-[#52382C]'}`}>
                           {compound.bbb ? 'YES' : 'NO'}
                         </div>
-                        <div className="text-slate-400">BBB Penetrant</div>
+                        <div className="text-[#A58A76]">BBB Penetrant</div>
                       </div>
-                      <div className="bg-white/60 rounded-lg p-2 text-center space-y-0.5">
-                        <div className="font-bold text-slate-800 font-mono">{compound.screeningScore}</div>
-                        <div className="text-slate-400">Screen Score</div>
+                      <div className="bg-[#FBF8F2]/60 rounded-lg p-2 text-center space-y-0.5">
+                        <div className="font-bold text-[#38251E] font-mono">{compound.screeningScore}</div>
+                        <div className="text-[#A58A76]">Screen Score</div>
                       </div>
                     </div>
 
                     {compound.molecularWeight < 2000 && (
                       <div className="grid grid-cols-5 gap-1 text-[9px] text-center font-mono">
-                        <div className="bg-white/60 rounded p-1">
-                          <div className="font-bold text-slate-700">{compound.molecularWeight}</div>
-                          <div className="text-slate-400">MW Da</div>
+                        <div className="bg-[#FBF8F2]/60 rounded p-1">
+                          <div className="font-bold text-[#52382C]">{compound.molecularWeight}</div>
+                          <div className="text-[#A58A76]">MW Da</div>
                         </div>
-                        <div className="bg-white/60 rounded p-1">
-                          <div className="font-bold text-slate-700">{compound.logP}</div>
-                          <div className="text-slate-400">logP</div>
+                        <div className="bg-[#FBF8F2]/60 rounded p-1">
+                          <div className="font-bold text-[#52382C]">{compound.logP}</div>
+                          <div className="text-[#A58A76]">logP</div>
                         </div>
-                        <div className="bg-white/60 rounded p-1">
-                          <div className="font-bold text-slate-700">{compound.hbd}</div>
-                          <div className="text-slate-400">HBD</div>
+                        <div className="bg-[#FBF8F2]/60 rounded p-1">
+                          <div className="font-bold text-[#52382C]">{compound.hbd}</div>
+                          <div className="text-[#A58A76]">HBD</div>
                         </div>
-                        <div className="bg-white/60 rounded p-1">
-                          <div className="font-bold text-slate-700">{compound.hba}</div>
-                          <div className="text-slate-400">HBA</div>
+                        <div className="bg-[#FBF8F2]/60 rounded p-1">
+                          <div className="font-bold text-[#52382C]">{compound.hba}</div>
+                          <div className="text-[#A58A76]">HBA</div>
                         </div>
-                        <div className="bg-white/60 rounded p-1">
-                          <div className="font-bold text-slate-700">{compound.tpsa}</div>
-                          <div className="text-slate-400">TPSA Å²</div>
+                        <div className="bg-[#FBF8F2]/60 rounded p-1">
+                          <div className="font-bold text-[#52382C]">{compound.tpsa}</div>
+                          <div className="text-[#A58A76]">TPSA Å²</div>
                         </div>
                       </div>
                     )}
@@ -964,7 +964,7 @@ export const DockingTab: React.FC<DockingTabProps> = ({ state, onOpenGeneModal }
           </div>
 
           {/* ── STEP 5: PATHWAY RESPONSE ──────────────────────────────── */}
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 space-y-5">
+          <div className="bg-[#FBF8F2] rounded-2xl border border-[#D6C2AD] shadow-xs p-6 space-y-5">
             <StepHeader
               step={5}
               icon={<Activity className="w-4 h-4" />}
@@ -973,7 +973,7 @@ export const DockingTab: React.FC<DockingTabProps> = ({ state, onOpenGeneModal }
               active
             />
 
-            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-600 leading-relaxed">
+            <div className="p-3.5 rounded-xl bg-[#F5EFE6] border border-[#D6C2AD] text-[11px] text-[#52382C] leading-relaxed">
               Pathway activity modeled from primary target binding affinities, downstream cascade activation coefficients, and cross-pathway crosstalk in the AD neuronal network.
               Confidence intervals estimated using Monte Carlo ensemble simulation across 5,000 parameter perturbations.
             </div>
@@ -988,21 +988,21 @@ export const DockingTab: React.FC<DockingTabProps> = ({ state, onOpenGeneModal }
             <div className="flex items-center gap-4 text-[10px] pt-1 flex-wrap">
               <div className="flex items-center gap-1.5">
                 <div className="w-4 h-2 bg-slate-200 rounded-full opacity-50" />
-                <span className="text-slate-500">Baseline activity</span>
+                <span className="text-[#795C4A]">Baseline activity</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <div className="w-4 h-2 bg-emerald-500 rounded-full" />
-                <span className="text-slate-500">Predicted (↓ pathological)</span>
+                <span className="text-[#795C4A]">Predicted (↓ pathological)</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <div className="w-4 h-2 bg-violet-500 rounded-full" />
-                <span className="text-slate-500">Predicted (↑ neuroprotective)</span>
+                <div className="w-4 h-2 bg-[#F5EFE6]0 rounded-full" />
+                <span className="text-[#795C4A]">Predicted (↑ neuroprotective)</span>
               </div>
             </div>
           </div>
 
           {/* ── STEP 6: PATIENT-CONTEXTUALIZED PREDICTION ────────────── */}
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 space-y-5">
+          <div className="bg-[#FBF8F2] rounded-2xl border border-[#D6C2AD] shadow-xs p-6 space-y-5">
             <StepHeader
               step={6}
               icon={<BarChart3 className="w-4 h-4" />}
@@ -1024,7 +1024,7 @@ export const DockingTab: React.FC<DockingTabProps> = ({ state, onOpenGeneModal }
           </div>
 
           {/* ── STEP 7: BENEFITS + RISKS ─────────────────────────────── */}
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 space-y-5">
+          <div className="bg-[#FBF8F2] rounded-2xl border border-[#D6C2AD] shadow-xs p-6 space-y-5">
             <StepHeader
               step={7}
               icon={<CheckCircle2 className="w-4 h-4" />}
@@ -1040,7 +1040,7 @@ export const DockingTab: React.FC<DockingTabProps> = ({ state, onOpenGeneModal }
                   <h3 className="text-sm font-bold text-emerald-900">Predicted Benefits ({benefits.length})</h3>
                 </div>
                 {benefits.length === 0 ? (
-                  <p className="text-xs text-slate-400 py-4 text-center">No benefit data available for selected compounds.</p>
+                  <p className="text-xs text-[#A58A76] py-4 text-center">No benefit data available for selected compounds.</p>
                 ) : (
                   benefits.map((b, i) => <BenefitRiskCard key={i} item={b} />)
                 )}
@@ -1051,7 +1051,7 @@ export const DockingTab: React.FC<DockingTabProps> = ({ state, onOpenGeneModal }
                   <h3 className="text-sm font-bold text-rose-900">Potential Risks ({risks.length})</h3>
                 </div>
                 {risks.length === 0 ? (
-                  <p className="text-xs text-slate-400 py-4 text-center">No risk data available for selected compounds.</p>
+                  <p className="text-xs text-[#A58A76] py-4 text-center">No risk data available for selected compounds.</p>
                 ) : (
                   risks.map((r, i) => <BenefitRiskCard key={i} item={r} />)
                 )}
@@ -1060,7 +1060,7 @@ export const DockingTab: React.FC<DockingTabProps> = ({ state, onOpenGeneModal }
           </div>
 
           {/* ── STEP 8: SCIENTIFIC EVIDENCE ──────────────────────────── */}
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 space-y-5">
+          <div className="bg-[#FBF8F2] rounded-2xl border border-[#D6C2AD] shadow-xs p-6 space-y-5">
             <StepHeader
               step={8}
               icon={<BookOpen className="w-4 h-4" />}
@@ -1070,15 +1070,15 @@ export const DockingTab: React.FC<DockingTabProps> = ({ state, onOpenGeneModal }
             />
 
             {evidence.length === 0 ? (
-              <p className="text-xs text-slate-400 py-4 text-center">No evidence mapped for selected compounds.</p>
+              <p className="text-xs text-[#A58A76] py-4 text-center">No evidence mapped for selected compounds.</p>
             ) : (
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 {evidence.map(ev => <EvidenceCard key={ev.id} ev={ev} />)}
               </div>
             )}
 
-            <div className="mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-600 space-y-1 leading-relaxed">
-              <p className="font-bold text-slate-800">Data Provenance & Simulation Methodology</p>
+            <div className="mt-4 p-4 rounded-xl bg-[#F5EFE6] border border-[#D6C2AD] text-[11px] text-[#52382C] space-y-1 leading-relaxed">
+              <p className="font-bold text-[#38251E]">Data Provenance & Simulation Methodology</p>
               <p>Binding affinities computed using AutoDock Vina scoring function adapted for Alzheimer's target proteins (BACE1, GSK3β, TREM2, APP, APOE). Pathway activity modeled via ODE-based kinetic cascades calibrated from published phosphoproteomics data (PhosphoSitePlus). Biomarker predictions derived from pharmacodynamic modeling anchored to CLARITY-AD, EPOCH, and ARGO trial data.</p>
             </div>
           </div>

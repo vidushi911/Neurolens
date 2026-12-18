@@ -20,25 +20,25 @@ export const PathwayNetworkGraph: React.FC<PathwayNetworkGraphProps> = ({
   const displayPathways = pathways.slice(0, 4);
 
   return (
-    <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+    <div className="bg-[#FBF8F2] p-6 rounded-2xl border border-[#D6C2AD] shadow-sm space-y-6">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-slate-100 pb-4">
         <div>
-          <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+          <h3 className="text-sm font-bold text-[#38251E] flex items-center gap-2">
             <Network className="w-4 h-4 text-emerald-600" />
             <span>Interactive Biological Connection Network</span>
           </h3>
-          <p className="text-xs text-slate-500">
-            Hover over nodes to trace connections from <strong className="text-indigo-700">Model</strong> → <strong className="text-amber-700">Genes</strong> → <strong className="text-emerald-700 font-bold">Pathways</strong>.
+          <p className="text-xs text-[#795C4A]">
+            Hover over nodes to trace connections from <strong className="text-[#52382C]">Model</strong> → <strong className="text-amber-700">Genes</strong> → <strong className="text-emerald-700 font-bold">Pathways</strong>.
           </p>
         </div>
 
-        <div className="text-[10px] font-mono text-slate-400 bg-slate-50 px-2.5 py-1 rounded border border-slate-200">
+        <div className="text-[10px] font-mono text-[#A58A76] bg-[#F5EFE6] px-2.5 py-1 rounded border border-[#D6C2AD]">
           Interactive Diagram
         </div>
       </div>
 
       {/* Network Container */}
-      <div className="relative py-6 px-4 bg-slate-50/70 rounded-xl border border-slate-200/80 min-h-[320px] flex flex-col justify-between">
+      <div className="relative py-6 px-4 bg-[#F5EFE6]/70 rounded-xl border border-[#D6C2AD]/80 min-h-[320px] flex flex-col justify-between">
         {/* Layer 1: Model Root Node */}
         <div className="flex justify-center">
           <div className="px-5 py-2.5 rounded-xl bg-navy-950 text-white font-mono text-xs font-bold shadow-md flex items-center gap-2 border border-slate-700">
@@ -53,7 +53,7 @@ export const PathwayNetworkGraph: React.FC<PathwayNetworkGraphProps> = ({
 
         {/* Layer 2: Important Genes Nodes */}
         <div className="space-y-1">
-          <span className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider block text-center">
+          <span className="text-[10px] font-mono font-bold text-[#A58A76] uppercase tracking-wider block text-center">
             SHAP Biomarker Genes
           </span>
           <div className="flex flex-wrap justify-center gap-3">
@@ -68,7 +68,7 @@ export const PathwayNetworkGraph: React.FC<PathwayNetworkGraphProps> = ({
                   className={`px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold border transition-all cursor-pointer ${
                     isHovered
                       ? 'bg-amber-500 text-white border-amber-600 scale-105 shadow-md'
-                      : 'bg-white text-slate-800 border-slate-300 hover:border-amber-400'
+                      : 'bg-[#FBF8F2] text-[#38251E] border-[#B79A70] hover:border-amber-400'
                   }`}
                 >
                   {gene}
@@ -84,7 +84,7 @@ export const PathwayNetworkGraph: React.FC<PathwayNetworkGraphProps> = ({
 
         {/* Layer 3: Biological Pathways Nodes */}
         <div className="space-y-1">
-          <span className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider block text-center">
+          <span className="text-[10px] font-mono font-bold text-[#A58A76] uppercase tracking-wider block text-center">
             Biological Pathways (Enrichr)
           </span>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl mx-auto">
@@ -100,7 +100,7 @@ export const PathwayNetworkGraph: React.FC<PathwayNetworkGraphProps> = ({
                   className={`p-3 rounded-xl border text-xs transition-all ${
                     isConnected || isHovered
                       ? 'bg-emerald-500 text-white border-emerald-600 shadow-md font-semibold'
-                      : 'bg-white text-slate-800 border-slate-200 hover:border-emerald-300'
+                      : 'bg-[#FBF8F2] text-[#38251E] border-[#D6C2AD] hover:border-emerald-300'
                   }`}
                 >
                   <div className="font-bold truncate">{path.pathwayName}</div>

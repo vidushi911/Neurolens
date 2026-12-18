@@ -4,14 +4,17 @@
 
 @layer base {
   :root {
-    --color-landing-bg: #F5F8FC;
-    --color-landing-accent: #3B5DBF;
-    --color-bg-workspace: #F8FAFC;
+    --color-landing-bg: #FBF8F2;
+    --color-landing-accent: #52382C;
+    --color-bg-workspace: #F5EFE6;
+    --color-espresso: #38251E;
+    --color-mocha: #795C4A;
+    --color-gold: #B79A70;
   }
 
   body {
-    background-color: #F5F8FC;
-    color: #0f172a;
+    background-color: #FBF8F2;
+    color: #38251E;
     font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     overflow-x: clip;
   }
@@ -26,25 +29,25 @@
   }
 }
 
-/* Scientific Muted Blue Palette Token System */
+/* Scientific Mocha × Espresso × Coffee × Cream Token System */
 .bg-landing-light {
-  background-color: #F5F8FC !important;
+  background-color: #FBF8F2 !important;
 }
 
 .bg-landing-periwinkle {
-  background-color: #D6EFFA !important;
+  background-color: #EFE4D6 !important;
 }
 
 .bg-landing-royal {
-  background-color: #3B5DBF !important;
+  background-color: #38251E !important;
 }
 
 .text-royal {
-  color: #3B5DBF !important;
+  color: #52382C !important;
 }
 
 .border-royal {
-  border-color: rgba(59, 93, 191, 0.3) !important;
+  border-color: rgba(121, 92, 74, 0.3) !important;
 }
 
 /* Custom Scrollbar for Scientific Tables & Workspace */
@@ -54,22 +57,21 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(59, 93, 191, 0.08);
+  background: rgba(121, 92, 74, 0.08);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #3B5DBF;
+  background: #795C4A;
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #2C489D;
+  background: #52382C;
 }
 
-/* Subtle grid pattern */
+/* Clean subtle ivory surface (no dot background) */
 .doodle-grid-pattern-light {
-  background-image: radial-gradient(rgba(59, 93, 191, 0.1) 1.5px, transparent 1.5px);
-  background-size: 28px 28px;
+  background-color: #FBF8F2;
 }
 
 /* Fade in animation */
@@ -89,7 +91,7 @@
 .heatmap-cell:hover {
   transform: scale(1.2);
   z-index: 20;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  box-shadow: 0 4px 12px rgba(36, 26, 22, 0.22);
 }
 
 /* Neural Tree pulsing endpoint nodes */

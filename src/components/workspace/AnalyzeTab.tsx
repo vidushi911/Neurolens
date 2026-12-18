@@ -15,7 +15,7 @@ import {
   ShieldAlert
 } from 'lucide-react';
 import { AnalysisState, XGBoostParams, getNonDiagnosticLabel } from '../../types';
-import { trainXGBoostModel } from '../../services/xgboostEngine';
+import { trainGBDTWithDetails } from '../../services/xgboostEngine';
 import { calculateSHAPValues } from '../../services/shapEngine';
 import { HelpTooltip } from '../HelpTooltip';
 import { WorkspaceTab } from './WorkspaceNav';
@@ -49,11 +49,10 @@ export const AnalyzeTab: React.FC<AnalyzeTabProps> = ({
   const [selectedThreshold, setSelectedThreshold] = useState<number>(0.5);
 
   const progressMessages = [
-    '01. Preprocessing expression matrix & Z-score normalization...',
-    '02. Training Gradient Boosted Decision Ensemble (XGBoost)...',
-    '03. Computing TreeSHAP exact local & global attributions...',
-    '04. Evaluating ROC-AUC & Confusion Matrix metrics...',
-    '05. Benchmarking against Random Forest & Logistic Regression...',
+    '01. Stratified train/test split & train-only Z-score scaling...',
+    '02. Training Gradient Boosted Decision Trees (GBDT)...',
+    '03. Computing exact tree-path feature attributions...',
+    '04. Evaluating unseen test set & Logistic Regression baseline...',
     'Done. Pipeline execution complete.'
   ];
 
@@ -73,13 +72,13 @@ export const AnalyzeTab: React.FC<AnalyzeTabProps> = ({
 
     setTimeout(() => {
       try {
-        const metrics = trainXGBoostModel(state.samples, state.genes, params);
-        const { globalShap, sampleExplanations } = calculateSHAPValues(state.samples, state.genes);
+        const { metrics: trainedMetrics, trainedModel } = trainGBDTWithDetails(state.samples, state.genes, params);
+        const { globalShap, sampleExplanations } = calculateSHAPValues(state.samples, state.genes, trainedModel);
 
         onUpdateState({
           classificationStatus: 'complete',
           shapStatus: 'complete',
-          metrics,
+          metrics: trainedMetrics,
           globalShap,
           sampleExplanations
         });
@@ -102,21 +101,21 @@ export const AnalyzeTab: React.FC<AnalyzeTabProps> = ({
   return (
     <div className="space-y-8 max-w-5xl mx-auto pb-12">
       {/* Header */}
-      <div className="border-b border-slate-200 pb-5">
-        <h1 className="text-2xl font-bold text-slate-900">What does the model see?</h1>
-        <p className="text-xs text-slate-500 mt-1">
+      <div className="border-b border-[#D6C2AD] pb-5">
+        <h1 className="text-2xl font-bold text-[#38251E]">What does the model see?</h1>
+        <p className="text-xs text-[#795C4A] mt-1">
           Evaluate machine-learning molecular signatures on your active dataset without writing code.
         </p>
       </div>
 
       {/* Dataset Selection Bar */}
-      <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+      <div className="bg-[#FBF8F2] p-6 rounded-2xl border border-[#D6C2AD] shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <span className="text-[10px] font-mono font-bold text-cyan-700 bg-cyan-50 px-2 py-0.5 rounded border border-cyan-200 uppercase">
+          <span className="text-[10px] font-mono font-bold text-[#52382C] bg-[#F5EFE6] px-2 py-0.5 rounded border border-[#D6C2AD] uppercase">
             Active Dataset Selected
           </span>
-          <h2 className="text-base font-bold text-slate-900 mt-1">{state.datasetMeta.name}</h2>
-          <p className="text-xs text-slate-500 font-mono">
+          <h2 className="text-base font-bold text-[#38251E] mt-1">{state.datasetMeta.name}</h2>
+          <p className="text-xs text-[#795C4A] font-mono">
             {state.samples.length} bio-samples | {state.genes.length} gene features
           </p>
         </div>
@@ -125,9 +124,9 @@ export const AnalyzeTab: React.FC<AnalyzeTabProps> = ({
           {onOpenSampleComparison && (
             <button
               onClick={onOpenSampleComparison}
-              className="px-4 py-3 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl font-bold text-xs transition-colors flex items-center justify-center gap-1.5"
+              className="px-4 py-3 bg-[#EFE4D6] hover:bg-slate-200 text-[#38251E] rounded-xl font-bold text-xs transition-colors flex items-center justify-center gap-1.5"
             >
-              <GitCompare className="w-4 h-4 text-slate-600" />
+              <GitCompare className="w-4 h-4 text-[#52382C]" />
               <span>Compare Samples</span>
             </button>
           )}
@@ -165,7 +164,7 @@ export const AnalyzeTab: React.FC<AnalyzeTabProps> = ({
               <div
                 key={msg}
                 className={`flex items-center gap-3 text-xs font-mono transition-opacity duration-300 ${
-                  idx <= progressStep ? 'opacity-100 text-white font-semibold' : 'opacity-30 text-slate-400'
+                  idx <= progressStep ? 'opacity-100 text-white font-semibold' : 'opacity-30 text-[#A58A76]'
                 }`}
               >
                 {idx < progressStep ? (
@@ -186,21 +185,21 @@ export const AnalyzeTab: React.FC<AnalyzeTabProps> = ({
       {metrics && !isLoading && (
         <div className="space-y-6">
           {/* Primary Result Overview */}
-          <div className="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+          <div className="bg-[#FBF8F2] p-6 sm:p-8 rounded-2xl border border-[#D6C2AD] shadow-sm space-y-6">
             <div className="space-y-1">
-              <span className="text-[10px] font-mono font-bold text-slate-400 uppercase">Analysis Output</span>
-              <h3 className="text-xl font-bold text-slate-900">Sample Molecular Profile Overview</h3>
+              <span className="text-[10px] font-mono font-bold text-[#A58A76] uppercase">Analysis Output</span>
+              <h3 className="text-xl font-bold text-[#38251E]">Sample Molecular Profile Overview</h3>
             </div>
 
             {currentPrediction && (
-              <div className="p-6 rounded-xl bg-slate-50 border border-slate-200 space-y-4">
+              <div className="p-6 rounded-xl bg-[#F5EFE6] border border-[#D6C2AD] space-y-4">
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
                   <div>
-                    <span className="text-[10px] font-mono text-slate-400 block uppercase">Inspected Sample ID</span>
+                    <span className="text-[10px] font-mono text-[#A58A76] block uppercase">Inspected Sample ID</span>
                     <select
                       value={selectedSampleId}
                       onChange={(e) => setSelectedSampleId(e.target.value)}
-                      className="text-xs font-bold font-mono text-slate-900 border border-slate-300 rounded p-1 bg-white"
+                      className="text-xs font-bold font-mono text-[#38251E] border border-[#B79A70] rounded p-1 bg-[#FBF8F2]"
                     >
                       {state.samples.map(s => (
                         <option key={s.sampleId} value={s.sampleId}>
@@ -211,18 +210,18 @@ export const AnalyzeTab: React.FC<AnalyzeTabProps> = ({
                   </div>
 
                   <div className="text-right">
-                    <span className="text-[10px] font-mono text-slate-400 block uppercase">Sample Phenotype Group</span>
-                    <span className="text-xs font-bold text-slate-800">{getNonDiagnosticLabel(currentPrediction.actualLabel)}</span>
+                    <span className="text-[10px] font-mono text-[#A58A76] block uppercase">Sample Phenotype Group</span>
+                    <span className="text-xs font-bold text-[#38251E]">{getNonDiagnosticLabel(currentPrediction.actualLabel)}</span>
                   </div>
                 </div>
 
                 {/* Primary Result Statement */}
-                <div className="p-4 bg-white rounded-xl border border-slate-200 space-y-2">
-                  <div className="text-sm font-bold text-slate-900">
+                <div className="p-4 bg-[#FBF8F2] rounded-xl border border-[#D6C2AD] space-y-2">
+                  <div className="text-sm font-bold text-[#38251E]">
                     {currentPrediction.predictedLabel === "Alzheimer's Disease" ? (
                       <>
                         This sample displays an{' '}
-                        <span className="text-cyan-700 underline font-extrabold">AD-associated molecular expression profile</span>.
+                        <span className="text-[#52382C] underline font-extrabold">AD-associated molecular expression profile</span>.
                       </>
                     ) : (
                       <>
@@ -231,7 +230,7 @@ export const AnalyzeTab: React.FC<AnalyzeTabProps> = ({
                       </>
                     )}
                   </div>
-                  <div className="text-xs text-slate-600 font-mono">
+                  <div className="text-xs text-[#52382C] font-mono">
                     Model-estimated probability score: <strong>{(currentPrediction.adProbability * 100).toFixed(1)}% AD Profile</strong>
                   </div>
 
@@ -254,7 +253,7 @@ export const AnalyzeTab: React.FC<AnalyzeTabProps> = ({
                 <div className="pt-2 flex justify-end">
                   <button
                     onClick={() => setActiveTab('explain')}
-                    className="px-5 py-2.5 bg-cyan-600 hover:bg-cyan-500 text-white rounded-xl text-xs font-bold shadow-sm transition-all flex items-center gap-2"
+                    className="px-5 py-2.5 bg-cyan-600 hover:bg-[#F5EFE6]0 text-white rounded-xl text-xs font-bold shadow-sm transition-all flex items-center gap-2"
                   >
                     <span>Why did the model think this? Explore genes →</span>
                   </button>
@@ -266,13 +265,13 @@ export const AnalyzeTab: React.FC<AnalyzeTabProps> = ({
           {/* Model Metrics & Interactive Evaluation Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* 2x2 Confusion Matrix */}
-            <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+            <div className="bg-[#FBF8F2] p-6 rounded-2xl border border-[#D6C2AD] shadow-sm space-y-4">
               <div className="flex justify-between items-center border-b border-slate-100 pb-3">
-                <h4 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                  <BarChart2 className="w-4 h-4 text-indigo-600" />
+                <h4 className="text-sm font-bold text-[#38251E] flex items-center gap-2">
+                  <BarChart2 className="w-4 h-4 text-[#795C4A]" />
                   <span>Confusion Matrix (2x2 Grid)</span>
                 </h4>
-                <span className="text-[10px] font-mono text-slate-500">{totalSamples} Total Samples</span>
+                <span className="text-[10px] font-mono text-[#795C4A]">{totalSamples} Total Samples</span>
               </div>
 
               <div className="grid grid-cols-2 gap-2 text-center font-mono text-xs">
@@ -294,27 +293,27 @@ export const AnalyzeTab: React.FC<AnalyzeTabProps> = ({
                   <span className="text-[10px] text-amber-700 block">Type II Error</span>
                 </div>
 
-                <div className="p-4 bg-cyan-50 border border-cyan-200 rounded-xl space-y-1">
+                <div className="p-4 bg-[#F5EFE6] border border-[#D6C2AD] rounded-xl space-y-1">
                   <span className="text-[9px] text-cyan-800 uppercase block font-bold">True Control (TN)</span>
                   <span className="text-2xl font-bold text-cyan-950">{cm.trueNegative}</span>
-                  <span className="text-[10px] text-cyan-700 block">Correct Control Profile</span>
+                  <span className="text-[10px] text-[#52382C] block">Correct Control Profile</span>
                 </div>
               </div>
 
-              <div className="flex justify-between text-xs font-mono text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100">
+              <div className="flex justify-between text-xs font-mono text-[#52382C] bg-[#F5EFE6] p-3 rounded-xl border border-slate-100">
                 <div>Sensitivity (TPR): <strong>{(sensitivity * 100).toFixed(1)}%</strong></div>
                 <div>Specificity (TNR): <strong>{(specificity * 100).toFixed(1)}%</strong></div>
               </div>
             </div>
 
             {/* Interactive SVG ROC Curve */}
-            <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+            <div className="bg-[#FBF8F2] p-6 rounded-2xl border border-[#D6C2AD] shadow-sm space-y-4">
               <div className="flex justify-between items-center border-b border-slate-100 pb-3">
-                <h4 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+                <h4 className="text-sm font-bold text-[#38251E] flex items-center gap-2">
                   <TrendingUp className="w-4 h-4 text-cyan-600" />
                   <span>ROC Curve &amp; AUC Performance</span>
                 </h4>
-                <span className="text-xs font-bold font-mono text-cyan-700 bg-cyan-50 px-2 py-0.5 rounded border border-cyan-200">
+                <span className="text-xs font-bold font-mono text-[#52382C] bg-[#F5EFE6] px-2 py-0.5 rounded border border-[#D6C2AD]">
                   AUC = {metrics.rocAuc.toFixed(3)}
                 </span>
               </div>
@@ -352,7 +351,7 @@ export const AnalyzeTab: React.FC<AnalyzeTabProps> = ({
                 </svg>
               </div>
 
-              <div className="text-[11px] text-slate-500 font-mono text-center">
+              <div className="text-[11px] text-[#795C4A] font-mono text-center">
                 Dashed line = Random chance (AUC = 0.50). Cyan line = XGBoost classifier trajectory.
               </div>
             </div>
@@ -360,9 +359,9 @@ export const AnalyzeTab: React.FC<AnalyzeTabProps> = ({
 
           {/* Model Comparison Benchmark Table */}
           {metrics.benchmarks && (
-            <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+            <div className="bg-[#FBF8F2] p-6 rounded-2xl border border-[#D6C2AD] shadow-sm space-y-4">
               <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                <h4 className="text-sm font-bold text-slate-900">
+                <h4 className="text-sm font-bold text-[#38251E]">
                   Model Comparison Benchmark (XGBoost vs Traditional ML)
                 </h4>
                 <span className="text-[10px] font-bold text-amber-700 bg-amber-50 px-2 py-1 rounded-md border border-amber-200">
@@ -370,9 +369,9 @@ export const AnalyzeTab: React.FC<AnalyzeTabProps> = ({
                 </span>
               </div>
 
-              <div className="border border-slate-200 rounded-xl overflow-x-auto text-xs font-mono">
+              <div className="border border-[#D6C2AD] rounded-xl overflow-x-auto text-xs font-mono">
                 <table className="w-full text-left border-collapse">
-                  <thead className="bg-slate-50 text-slate-600 text-[10px] uppercase border-b border-slate-200">
+                  <thead className="bg-[#F5EFE6] text-[#52382C] text-[10px] uppercase border-b border-[#D6C2AD]">
                     <tr>
                       <th className="p-3">Algorithm</th>
                       <th className="p-3 text-center">Accuracy</th>
@@ -384,20 +383,20 @@ export const AnalyzeTab: React.FC<AnalyzeTabProps> = ({
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     {metrics.benchmarks.map(b => (
-                      <tr key={b.modelName} className={b.isPrimary ? 'bg-cyan-50/50 font-bold' : 'hover:bg-slate-50'}>
+                      <tr key={b.modelName} className={b.isPrimary ? 'bg-[#F5EFE6]/50 font-bold' : 'hover:bg-[#F5EFE6]'}>
                         <td className="p-3">
                           <div className="flex items-center gap-1.5">
-                            <span className="text-slate-900">{b.modelName}</span>
+                            <span className="text-[#38251E]">{b.modelName}</span>
                             {b.isPrimary && (
                               <span className="px-1.5 py-0.2 rounded bg-cyan-600 text-white text-[9px]">Active</span>
                             )}
                           </div>
                         </td>
-                        <td className="p-3 text-center text-slate-900">{(b.accuracy * 100).toFixed(1)}%</td>
-                        <td className="p-3 text-center text-slate-900">{(b.precision * 100).toFixed(1)}%</td>
-                        <td className="p-3 text-center text-slate-900">{(b.recall * 100).toFixed(1)}%</td>
-                        <td className="p-3 text-center text-slate-900">{b.f1Score.toFixed(3)}</td>
-                        <td className="p-3 text-center text-cyan-700 font-bold">{b.rocAuc.toFixed(3)}</td>
+                        <td className="p-3 text-center text-[#38251E]">{(b.accuracy * 100).toFixed(1)}%</td>
+                        <td className="p-3 text-center text-[#38251E]">{(b.precision * 100).toFixed(1)}%</td>
+                        <td className="p-3 text-center text-[#38251E]">{(b.recall * 100).toFixed(1)}%</td>
+                        <td className="p-3 text-center text-[#38251E]">{b.f1Score.toFixed(3)}</td>
+                        <td className="p-3 text-center text-[#52382C] font-bold">{b.rocAuc.toFixed(3)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -407,14 +406,14 @@ export const AnalyzeTab: React.FC<AnalyzeTabProps> = ({
           )}
 
           {/* Hyperparameter Settings */}
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
-            <h4 className="text-sm font-bold text-slate-900 border-b border-slate-100 pb-3">
+          <div className="bg-[#FBF8F2] rounded-2xl border border-[#D6C2AD] shadow-sm p-6 space-y-4">
+            <h4 className="text-sm font-bold text-[#38251E] border-b border-slate-100 pb-3">
               Hyperparameter Tuning
             </h4>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs font-mono">
               <div>
-                <label className="block text-slate-500 mb-1">
+                <label className="block text-[#795C4A] mb-1">
                   Ensemble Trees: <strong>{params.numTrees}</strong>
                 </label>
                 <input
@@ -428,7 +427,7 @@ export const AnalyzeTab: React.FC<AnalyzeTabProps> = ({
               </div>
 
               <div>
-                <label className="block text-slate-500 mb-1">
+                <label className="block text-[#795C4A] mb-1">
                   Max Depth: <strong>{params.maxDepth}</strong>
                 </label>
                 <input
@@ -442,13 +441,13 @@ export const AnalyzeTab: React.FC<AnalyzeTabProps> = ({
               </div>
 
               <div>
-                <label className="block text-slate-500 mb-1">
+                <label className="block text-[#795C4A] mb-1">
                   Train / Test Split Ratio: <strong>{(params.trainRatio * 100).toFixed(0)}%</strong>
                 </label>
                 <select
                   value={params.trainRatio}
                   onChange={(e) => setParams({ ...params, trainRatio: Number(e.target.value) })}
-                  className="w-full text-xs p-1.5 border border-slate-300 rounded bg-white"
+                  className="w-full text-xs p-1.5 border border-[#B79A70] rounded bg-[#FBF8F2]"
                 >
                   <option value={0.7}>70% Train / 30% Test</option>
                   <option value={0.8}>80% Train / 20% Test</option>

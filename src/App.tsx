@@ -1,14 +1,15 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { AnalysisState } from './types';
 import { ALL_NCBI_DATASETS, GSE63063_DATASET } from './data/ncbiDatasets';
-import { trainXGBoostModel } from './services/xgboostEngine';
+import { trainGBDTWithDetails } from './services/xgboostEngine';
 import { calculateSHAPValues } from './services/shapEngine';
 import { runEnrichrPathwayAnalysis } from './services/enrichrService';
 
 import { ScientificDisclaimerBanner } from './components/ScientificDisclaimerBanner';
-import { Navbar } from './components/Navbar';
+import { Navbar, AppView } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { NeuralTreeLanding } from './components/NeuralTreeLanding';
+import BrainScene from './scenes/BrainScene/BrainScene';
 
 import { WorkspaceNav, WorkspaceTab } from './components/workspace/WorkspaceNav';
 import { OverviewTab } from './components/workspace/OverviewTab';
@@ -25,7 +26,7 @@ import { SampleInspectorModal } from './components/modals/SampleInspectorModal';
 import { SampleComparisonModal } from './components/modals/SampleComparisonModal';
 
 export function App() {
-  const [currentView, setCurrentView] = useState<'landing' | 'workspace'>('landing');
+  const [currentView, setCurrentView] = useState<AppView>('landing');
   const [activeTab, setActiveTab] = useState<WorkspaceTab>('overview');
   const [collapsedNav, setCollapsedNav] = useState<boolean>(false);
   const [myPathwayGenes, setMyPathwayGenes] = useState<string[]>([]);
@@ -51,10 +52,11 @@ export function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  const handleNavigateView = (view: 'landing' | 'workspace') => {
+  const handleNavigateView = (view: AppView) => {
     if (view !== currentView) {
       window.history.pushState({ view }, '');
       setCurrentView(view);
+      window.scrollTo({ top: 0, behavior: 'auto' });
     }
   };
 
@@ -64,8 +66,8 @@ export function App() {
     const samples = ds.generateSamples();
     const genes = ds.genes;
 
-    const metrics = trainXGBoostModel(samples, genes);
-    const { globalShap, sampleExplanations } = calculateSHAPValues(samples, genes);
+    const { metrics, trainedModel } = trainGBDTWithDetails(samples, genes);
+    const { globalShap, sampleExplanations } = calculateSHAPValues(samples, genes, trainedModel);
 
     return {
       datasetMeta: ds.meta,
@@ -91,19 +93,7 @@ export function App() {
     };
   });
 
-  // Initial Enrichr query on load
-  useEffect(() => {
-    if (state.globalShap.length > 0 && state.pathways.length === 0) {
-      const topGenes = state.globalShap.slice(0, state.topShapCount).map(g => g.geneSymbol);
-      runEnrichrPathwayAnalysis(topGenes, state.selectedDatabase).then(pathways => {
-        setState(prev => ({
-          ...prev,
-          enrichrStatus: 'complete',
-          pathways
-        }));
-      });
-    }
-  }, []);
+  // Pathway enrichment is NEVER sent externally without explicit user consent in PathwaysTab.
 
   const handleUpdateState = (updates: Partial<AnalysisState>) => {
     setState(prev => ({ ...prev, ...updates }));
@@ -115,29 +105,26 @@ export function App() {
     const samples = ds.generateSamples();
     const genes = ds.genes;
 
-    const metrics = trainXGBoostModel(samples, genes);
-    const { globalShap, sampleExplanations } = calculateSHAPValues(samples, genes);
+    const { metrics, trainedModel } = trainGBDTWithDetails(samples, genes);
+    const { globalShap, sampleExplanations } = calculateSHAPValues(samples, genes, trainedModel);
 
-    const topGenes = globalShap.slice(0, 25).map(g => g.geneSymbol);
-    runEnrichrPathwayAnalysis(topGenes, 'KEGG 2021 Human').then(pathways => {
-      setState({
-        datasetMeta: ds.meta,
-        samples,
-        genes,
-        isCustomDataset: false,
-        preprocessingStatus: 'complete',
-        classificationStatus: 'complete',
-        shapStatus: 'complete',
-        enrichrStatus: 'complete',
-        metrics,
-        globalShap,
-        sampleExplanations,
-        pathways,
-        topShapCount: 25,
-        selectedDatabase: 'KEGG 2021 Human',
-        selectedGene: null,
-        selectedSampleId: null
-      });
+    setState({
+      datasetMeta: ds.meta,
+      samples,
+      genes,
+      isCustomDataset: false,
+      preprocessingStatus: 'complete',
+      classificationStatus: 'complete',
+      shapStatus: 'complete',
+      enrichrStatus: 'idle',
+      metrics,
+      globalShap,
+      sampleExplanations,
+      pathways: [],
+      topShapCount: 25,
+      selectedDatabase: 'KEGG 2021 Human',
+      selectedGene: null,
+      selectedSampleId: null
     });
   };
 
@@ -163,7 +150,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col font-sans selection:bg-sky-200 selection:text-slate-900 bg-[#F5F8FC]">
+    <div className="min-h-screen flex flex-col font-sans selection:bg-[#D6C2AD] selection:text-[#241A16] bg-[#FBF8F2]">
       {/* Research Use Only Persistent Disclaimer Banner */}
       <ScientificDisclaimerBanner />
 
@@ -184,9 +171,16 @@ export function App() {
         </main>
       )}
 
+      {/* PAGE 2 — INTEGRATED INTERACTIVE 3D BRAIN ATLAS */}
+      {currentView === 'brain-atlas' && (
+        <main className="flex-1">
+          <BrainScene />
+        </main>
+      )}
+
       {/* SINGLE CONTINUOUS WORKSPACE VIEW */}
       {currentView === 'workspace' && (
-        <div ref={workspaceRef} className="flex-1 flex bg-slate-50 text-slate-900 min-h-[calc(100vh-87px)]">
+        <div ref={workspaceRef} className="flex-1 flex bg-[#F5EFE6] text-[#38251E] min-h-[calc(100vh-87px)]">
           {/* 7-Tab Persistent Left Navigation */}
           <WorkspaceNav
             activeTab={activeTab}

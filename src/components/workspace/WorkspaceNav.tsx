@@ -56,33 +56,33 @@ export const WorkspaceNav: React.FC<WorkspaceNavProps> = ({
 
   return (
     <aside
-      className={`bg-white border-r border-slate-200 flex flex-col justify-between transition-all duration-300 z-30 sticky top-[57px] h-[calc(100vh-57px)] shrink-0 ${
+      className={`bg-[#FBF8F2] border-r border-[#D6C2AD] flex flex-col justify-between transition-all duration-300 z-30 sticky top-[57px] h-[calc(100vh-57px)] shrink-0 ${
         collapsed ? 'w-16' : 'w-64'
       }`}
     >
       {/* Top Header */}
-      <div className="p-4 border-b border-slate-200 flex items-center justify-between">
+      <div className="p-4 border-b border-[#D6C2AD] flex items-center justify-between">
         {!collapsed && (
           <button onClick={onBackToLanding} className="flex items-center gap-2.5 text-left group overflow-hidden">
-            <div className="p-1.5 rounded-xl bg-sky-100 text-sky-800 border border-sky-200 shrink-0">
-              <Dna className="w-4 h-4 text-sky-600" />
+            <div className="p-1.5 rounded-xl bg-[#EFE4D6] text-sky-800 border border-[#D6C2AD] shrink-0">
+              <Dna className="w-4 h-4 text-[#795C4A]" />
             </div>
             <div className="truncate">
-              <span className="text-sm font-bold text-slate-900 tracking-tight block leading-none truncate">NeuroLens</span>
-              <span className="text-[10px] text-slate-500 font-mono truncate block">Analytics</span>
+              <span className="text-sm font-bold text-[#38251E] tracking-tight block leading-none truncate">NeuroLens</span>
+              <span className="text-[10px] text-[#795C4A] font-mono truncate block">Analytics</span>
             </div>
           </button>
         )}
 
         {collapsed && (
-          <button onClick={onBackToLanding} className="mx-auto p-1.5 rounded-xl bg-sky-100 text-sky-800 border border-sky-200 shrink-0">
-            <Dna className="w-4 h-4 text-sky-600" />
+          <button onClick={onBackToLanding} className="mx-auto p-1.5 rounded-xl bg-[#EFE4D6] text-sky-800 border border-[#D6C2AD] shrink-0">
+            <Dna className="w-4 h-4 text-[#795C4A]" />
           </button>
         )}
 
         <button
           onClick={() => setCollapsed(!collapsed)}
-          className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors shrink-0"
+          className="p-1.5 rounded-lg text-[#A58A76] hover:text-[#52382C] hover:bg-[#EFE4D6] transition-colors shrink-0"
           title={collapsed ? 'Expand Sidebar' : 'Collapse Sidebar'}
         >
           {collapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
@@ -91,11 +91,11 @@ export const WorkspaceNav: React.FC<WorkspaceNavProps> = ({
 
       {/* Pipeline Progress Status Bar */}
       {!collapsed && (
-        <div className="px-4 py-3 bg-slate-50 border-b border-slate-200 space-y-2 overflow-hidden">
-          <div className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider truncate">
+        <div className="px-4 py-3 bg-[#F5EFE6] border-b border-[#D6C2AD] space-y-2 overflow-hidden">
+          <div className="text-[10px] font-mono font-bold text-[#A58A76] uppercase tracking-wider truncate">
             Pipeline Progression
           </div>
-          <div className="flex items-center justify-between text-[11px] font-medium text-slate-700">
+          <div className="flex items-center justify-between text-[11px] font-medium text-[#52382C]">
             <div className="flex items-center gap-1 truncate" title="Data Status">
               {getStageStatusIcon(state.preprocessingStatus)}
               <span className="truncate">Data</span>
@@ -112,7 +112,7 @@ export const WorkspaceNav: React.FC<WorkspaceNavProps> = ({
             </div>
             <span className="text-slate-300 shrink-0">→</span>
             <div className="flex items-center gap-1 truncate" title="Docking Status">
-              <CheckCircle2 className="w-3 h-3 text-sky-600 shrink-0" />
+              <CheckCircle2 className="w-3 h-3 text-[#795C4A] shrink-0" />
               <span className="truncate">Docking</span>
             </div>
           </div>
@@ -132,14 +132,14 @@ export const WorkspaceNav: React.FC<WorkspaceNavProps> = ({
               className={`w-full flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-xs transition-all duration-150 box-border overflow-hidden ${
                 isActive
                   ? 'bg-[#D6EFFA] text-sky-950 border border-sky-300 font-bold shadow-2xs'
-                  : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 font-medium border border-transparent'
+                  : 'text-[#52382C] hover:bg-[#EFE4D6] hover:text-[#38251E] font-medium border border-transparent'
               } ${collapsed ? 'justify-center px-0' : ''}`}
               title={tab.label}
             >
-              <span className={`font-mono text-[10px] shrink-0 ${isActive ? 'text-sky-800 font-bold' : 'text-slate-400'}`}>
+              <span className={`font-mono text-[10px] shrink-0 ${isActive ? 'text-sky-800 font-bold' : 'text-[#A58A76]'}`}>
                 {tab.num}
               </span>
-              <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-sky-700' : 'text-slate-500'}`} />
+              <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-[#52382C]' : 'text-[#795C4A]'}`} />
               {!collapsed && (
                 <span className="truncate text-left flex-1 min-w-0 font-sans tracking-tight">
                   {tab.label}
@@ -152,9 +152,9 @@ export const WorkspaceNav: React.FC<WorkspaceNavProps> = ({
 
       {/* Footer Metadata Card */}
       {!collapsed && (
-        <div className="p-3 border-t border-slate-200 bg-slate-50 text-[10px] text-slate-500 space-y-1 overflow-hidden">
-          <div className="font-semibold text-slate-800 truncate">{state.datasetMeta.name}</div>
-          <div className="font-mono text-slate-400 truncate">Accession: {state.datasetMeta.accessionId}</div>
+        <div className="p-3 border-t border-[#D6C2AD] bg-[#F5EFE6] text-[10px] text-[#795C4A] space-y-1 overflow-hidden">
+          <div className="font-semibold text-[#38251E] truncate">{state.datasetMeta.name}</div>
+          <div className="font-mono text-[#A58A76] truncate">Accession: {state.datasetMeta.accessionId}</div>
         </div>
       )}
     </aside>

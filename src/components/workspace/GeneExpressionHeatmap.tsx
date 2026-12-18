@@ -32,7 +32,7 @@ export const GeneExpressionHeatmap: React.FC<GeneExpressionHeatmapProps> = ({
 
   if (topGenes.length === 0 || displayedSamples.length === 0) {
     return (
-      <div className="p-6 bg-slate-50 border border-slate-200 rounded-2xl text-center text-xs text-slate-500 font-mono">
+      <div className="p-6 bg-[#F5EFE6] border border-[#D6C2AD] rounded-2xl text-center text-xs text-[#795C4A] font-mono">
         Heatmap unavailable. Please run analysis to compute feature importance.
       </div>
     );
@@ -69,29 +69,29 @@ export const GeneExpressionHeatmap: React.FC<GeneExpressionHeatmapProps> = ({
   };
 
   return (
-    <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+    <div className="bg-[#FBF8F2] p-6 rounded-2xl border border-[#D6C2AD] shadow-sm space-y-4">
       {/* Header & Controls */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-slate-100 pb-4">
         <div>
-          <div className="flex items-center gap-2 text-cyan-700 font-mono text-xs font-bold uppercase">
+          <div className="flex items-center gap-2 text-[#52382C] font-mono text-xs font-bold uppercase">
             <Layers className="w-4 h-4 text-cyan-600" />
             <span>Gene Expression Heatmap</span>
           </div>
-          <h3 className="text-base font-bold text-slate-900 mt-0.5">
+          <h3 className="text-base font-bold text-[#38251E] mt-0.5">
             Normalized Expression Matrix (Top Model-Driving Genes)
           </h3>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[#795C4A]">
             Log2 normalized expression across AD-associated vs Control sample cohorts.
           </p>
         </div>
 
         <div className="flex items-center gap-3 text-xs font-mono">
           <div>
-            <label className="text-[10px] text-slate-400 block uppercase">Genes: {topGeneCount}</label>
+            <label className="text-[10px] text-[#A58A76] block uppercase">Genes: {topGeneCount}</label>
             <select
               value={topGeneCount}
               onChange={(e) => setTopGeneCount(Number(e.target.value))}
-              className="p-1 border border-slate-300 rounded bg-white font-bold"
+              className="p-1 border border-[#B79A70] rounded bg-[#FBF8F2] font-bold"
             >
               <option value={10}>Top 10</option>
               <option value={15}>Top 15</option>
@@ -100,11 +100,11 @@ export const GeneExpressionHeatmap: React.FC<GeneExpressionHeatmapProps> = ({
           </div>
 
           <div>
-            <label className="text-[10px] text-slate-400 block uppercase">Samples: {sampleLimit}</label>
+            <label className="text-[10px] text-[#A58A76] block uppercase">Samples: {sampleLimit}</label>
             <select
               value={sampleLimit}
               onChange={(e) => setSampleLimit(Number(e.target.value))}
-              className="p-1 border border-slate-300 rounded bg-white font-bold"
+              className="p-1 border border-[#B79A70] rounded bg-[#FBF8F2] font-bold"
             >
               <option value={20}>20 Samples</option>
               <option value={30}>30 Samples</option>
@@ -115,14 +115,14 @@ export const GeneExpressionHeatmap: React.FC<GeneExpressionHeatmapProps> = ({
       </div>
 
       {/* Color Scale Legend Bar */}
-      <div className="flex items-center justify-between text-[11px] font-mono text-slate-500 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
-        <span className="font-semibold text-blue-700">Low Expression ({minExp.toFixed(1)})</span>
+      <div className="flex items-center justify-between text-[11px] font-mono text-[#795C4A] bg-[#F5EFE6] p-2.5 rounded-xl border border-[#D6C2AD]">
+        <span className="font-semibold text-[#52382C]">Low Expression ({minExp.toFixed(1)})</span>
         <div className="h-3 w-48 rounded-full bg-gradient-to-r from-blue-600 via-slate-200 to-rose-600 shadow-inner" />
         <span className="font-semibold text-rose-700">High Expression ({maxExp.toFixed(1)})</span>
       </div>
 
       {/* Heatmap Matrix Table */}
-      <div className="overflow-x-auto relative border border-slate-200 rounded-xl bg-slate-900 p-2">
+      <div className="overflow-x-auto relative border border-[#D6C2AD] rounded-xl bg-slate-900 p-2">
         <table className="w-full border-collapse text-[10px] font-mono">
           <thead>
             <tr>

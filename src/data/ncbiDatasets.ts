@@ -28,7 +28,9 @@ export const GSE63063_DATASET: NCBIDatasetOption = {
   meta: {
     id: 'GSE63063',
     name: 'NCBI GEO GSE63063 — Peripheral Blood RNA Microarray (PBMCs)',
-    repository: 'NCBI Gene Expression Omnibus (GEO)',
+    repository: 'NCBI GEO Reference (Synthetic Demo Matrix)',
+    isSyntheticDemo: true,
+    dataOrigin: 'Synthetic demonstration matrix simulated client-side (NOT raw downloaded NCBI GEO series data).',
     accessionId: 'GSE63063',
     organism: 'Homo sapiens (Human)',
     tissueType: 'Peripheral Blood Mononuclear Cells (PBMCs)',
@@ -69,8 +71,8 @@ export const GSE63063_DATASET: NCBIDatasetOption = {
         sampleId: `GSM1540${100 + i}`,
         diagnosis: 'Alzheimer\'s Disease',
         tissueType: 'PBMCs',
-        age: 73,
-        gender: i % 2 === 0 ? 'Female' : 'Male',
+        age: undefined,
+        gender: undefined,
         expressions: exprs
       });
     }
@@ -85,8 +87,8 @@ export const GSE63063_DATASET: NCBIDatasetOption = {
         sampleId: `GSM1540${200 + i}`,
         diagnosis: 'Healthy Control',
         tissueType: 'PBMCs',
-        age: 72,
-        gender: i % 2 === 0 ? 'Female' : 'Male',
+        age: undefined,
+        gender: undefined,
         expressions: exprs
       });
     }
@@ -100,7 +102,9 @@ export const GSE1297_DATASET: NCBIDatasetOption = {
   meta: {
     id: 'GSE1297',
     name: 'NCBI GEO GSE1297 — Hippocampal Gene Expression in AD Progression',
-    repository: 'NCBI Gene Expression Omnibus (GEO)',
+    repository: 'NCBI GEO Reference (Synthetic Demo Matrix)',
+    isSyntheticDemo: true,
+    dataOrigin: 'Synthetic demonstration matrix simulated client-side (NOT raw downloaded NCBI GEO series data).',
     accessionId: 'GSE1297',
     organism: 'Homo sapiens (Human)',
     tissueType: 'Hippocampus (Brain Cortex)',
@@ -139,7 +143,7 @@ export const GSE1297_DATASET: NCBIDatasetOption = {
         diagnosis: 'Alzheimer\'s Disease',
         tissueType: 'Hippocampus',
         age: 78,
-        gender: i % 2 === 0 ? 'Female' : 'Male',
+        gender: undefined,
         expressions: exprs
       });
     }
@@ -155,8 +159,8 @@ export const GSE1297_DATASET: NCBIDatasetOption = {
         sampleId: `GSM2120${50 + i}`,
         diagnosis: 'Healthy Control',
         tissueType: 'Hippocampus',
-        age: 76,
-        gender: i % 2 === 0 ? 'Female' : 'Male',
+        age: undefined,
+        gender: undefined,
         expressions: exprs
       });
     }
@@ -170,7 +174,9 @@ export const GSE5281_DATASET: NCBIDatasetOption = {
   meta: {
     id: 'GSE5281',
     name: 'NCBI GEO GSE5281 — Entorhinal & Superior Temporal Gyrus Microarray',
-    repository: 'NCBI Gene Expression Omnibus (GEO)',
+    repository: 'NCBI GEO Reference (Synthetic Demo Matrix)',
+    isSyntheticDemo: true,
+    dataOrigin: 'Synthetic demonstration matrix simulated client-side (NOT raw downloaded NCBI GEO series data).',
     accessionId: 'GSE5281',
     organism: 'Homo sapiens (Human)',
     tissueType: 'Entorhinal Cortex (Brain)',
@@ -208,7 +214,7 @@ export const GSE5281_DATASET: NCBIDatasetOption = {
         diagnosis: 'Alzheimer\'s Disease',
         tissueType: 'Entorhinal Cortex',
         age: 81,
-        gender: i % 2 === 0 ? 'Female' : 'Male',
+        gender: undefined,
         expressions: exprs
       });
     }
@@ -225,7 +231,7 @@ export const GSE5281_DATASET: NCBIDatasetOption = {
         diagnosis: 'Healthy Control',
         tissueType: 'Entorhinal Cortex',
         age: 79,
-        gender: i % 2 === 0 ? 'Female' : 'Male',
+        gender: undefined,
         expressions: exprs
       });
     }

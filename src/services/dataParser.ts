@@ -11,6 +11,29 @@ export interface CSVParseResult {
   error?: string;
 }
 
+const AD_LABEL_SET = new Set([
+  'ad',
+  'alzheimer',
+  'alzheimers',
+  "alzheimer's",
+  "alzheimer's disease",
+  'alzheimers disease',
+  'case',
+  '1',
+  'positive',
+]);
+
+const CTRL_LABEL_SET = new Set([
+  'control',
+  'ctrl',
+  'healthy',
+  'healthy control',
+  'normal',
+  'cn',
+  '0',
+  'negative',
+]);
+
 export function parseCustomGeneExpressionCSV(
   fileContent: string,
   fileName: string,
@@ -31,107 +54,191 @@ export function parseCustomGeneExpressionCSV(
     if (parseRes.errors && parseRes.errors.length > 0 && parseRes.data.length === 0) {
       return {
         success: false,
-        error: `Could not parse CSV/TSV structure. Please ensure it is a valid delimited file. Details: ${parseRes.errors[0].message}`
+        error: `Could not parse CSV/TSV structure: ${parseRes.errors[0].message}`,
       };
     }
 
     const rows = parseRes.data as any[];
-    if (rows.length < 2) {
+    if (rows.length < 6) {
       return {
         success: false,
-        error: 'Dataset is too small. Please provide a dataset with at least 2 samples and multiple gene expression columns.'
+        error: 'Dataset must contain at least 6 samples for stratified train/test splitting.',
       };
     }
 
     const columns = Object.keys(rows[0] || {});
+    const sampleIdCol =
+      config?.sampleIdCol ||
+      columns.find((c) => /sample|gsm|patient|id|subject/i.test(c)) ||
+      columns[0];
 
-    // Try to auto-detect sample ID column
-    const sampleIdCol = config?.sampleIdCol || columns.find(c => 
-      /sample|gsm|patient|id|subject/i.test(c)
-    ) || columns[0];
-
-    // Try to auto-detect label column
-    const labelCol = config?.labelCol || columns.find(c => 
-      /diagnosis|status|label|group|condition|class|category/i.test(c)
-    );
+    const labelCol =
+      config?.labelCol ||
+      columns.find((c) => /diagnosis|status|label|group|condition|class|category/i.test(c));
 
     if (!labelCol) {
       return {
         success: false,
         columns,
         samplePreview: rows.slice(0, 5),
-        error: 'We couldn\'t automatically identify a diagnosis/label column. Please specify the column containing AD vs Healthy labels.'
+        error:
+          'Could not automatically identify a diagnosis/label column. Please map the sample ID and diagnosis columns explicitly.',
       };
     }
 
-    // Determine candidate gene columns (numeric columns excluding sampleId and labelCol)
-    const geneColumns = columns.filter(c => c !== sampleIdCol && c !== labelCol);
-    if (geneColumns.length === 0) {
-      return {
-        success: false,
-        error: 'No numeric gene expression columns found in the uploaded dataset.'
-      };
-    }
+    // Validate gene columns (must be valid identifiers and predominantly numeric)
+    const candidateCols = columns.filter((c) => c !== sampleIdCol && c !== labelCol);
+    const validGenes: string[] = [];
+    const seenGenes = new Set<string>();
+    const geneColMeans: Record<string, number> = {};
+    let totalImputedCells = 0;
 
-    let adCount = 0;
-    let ctrlCount = 0;
+    for (const col of candidateCols) {
+      const clean = col.trim();
+      if (!clean || seenGenes.has(clean.toUpperCase())) continue;
+      if (!/^[A-Za-z0-9_.\-]+$/.test(clean)) continue;
 
-    const samples: GeneExpressionSample[] = [];
-
-    rows.forEach((row, idx) => {
-      const rawSampleId = String(row[sampleIdCol] || `Sample_${idx + 1}`);
-      const rawLabel = String(row[labelCol] || '').trim();
-
-      let isAD = false;
-      if (config?.adLabelValue) {
-        isAD = rawLabel.toLowerCase() === config.adLabelValue.toLowerCase();
-      } else {
-        isAD = /ad|alzheimer|case|1|positive|disease/i.test(rawLabel);
+      const numericVals: number[] = [];
+      for (const r of rows) {
+        const v = Number(r[col]);
+        if (r[col] !== null && r[col] !== '' && Number.isFinite(v)) {
+          numericVals.push(v);
+        }
       }
 
-      if (isAD) adCount++; else ctrlCount++;
+      // Reject columns with >50% missing or non-numeric values
+      if (numericVals.length < rows.length * 0.5) continue;
+
+      const colMean = numericVals.reduce((a, b) => a + b, 0) / numericVals.length;
+      geneColMeans[clean] = colMean;
+      validGenes.push(clean);
+      seenGenes.add(clean.toUpperCase());
+    }
+
+    if (validGenes.length === 0) {
+      return {
+        success: false,
+        columns,
+        error:
+          'No valid numeric gene expression columns found (columns with >50% missing or non-numeric values are rejected).',
+      };
+    }
+
+    // Strict diagnosis label validation (do NOT auto-classify unknown labels as Healthy Control)
+    let adCount = 0;
+    let ctrlCount = 0;
+    const unrecognizedLabels = new Set<string>();
+    const samples: GeneExpressionSample[] = [];
+
+    let minExpr = Infinity;
+    let maxExpr = -Infinity;
+
+    for (let idx = 0; idx < rows.length; idx++) {
+      const row = rows[idx];
+      const rawSampleId = String(row[sampleIdCol] || `Sample_${idx + 1}`).trim();
+      const rawLabel = String(row[labelCol] ?? '').trim();
+      const lower = rawLabel.toLowerCase();
+
+      let diagnosis: "Alzheimer's Disease" | 'Healthy Control' | null = null;
+
+      if (config?.adLabelValue && lower === config.adLabelValue.trim().toLowerCase()) {
+        diagnosis = "Alzheimer's Disease";
+      } else if (config?.ctrlLabelValue && lower === config.ctrlLabelValue.trim().toLowerCase()) {
+        diagnosis = 'Healthy Control';
+      } else if (!config?.adLabelValue && !config?.ctrlLabelValue) {
+        if (AD_LABEL_SET.has(lower)) diagnosis = "Alzheimer's Disease";
+        else if (CTRL_LABEL_SET.has(lower)) diagnosis = 'Healthy Control';
+      }
+
+      if (!diagnosis) {
+        unrecognizedLabels.add(rawLabel || '(empty)');
+        continue;
+      }
+
+      if (diagnosis === "Alzheimer's Disease") adCount++;
+      else ctrlCount++;
 
       const expressions: Record<string, number> = {};
-      geneColumns.forEach(gene => {
-        const val = Number(row[gene]);
-        expressions[gene] = isNaN(val) ? 7.0 : val; // Mean fallback imputation for NaN
-      });
+      for (const gene of validGenes) {
+        const rawVal = row[gene];
+        const num = Number(rawVal);
+        if (rawVal !== null && rawVal !== '' && Number.isFinite(num)) {
+          expressions[gene] = num;
+          if (num < minExpr) minExpr = num;
+          if (num > maxExpr) maxExpr = num;
+        } else {
+          // Documented column-mean imputation (never arbitrary constant 7.0)
+          expressions[gene] = Number(geneColMeans[gene].toFixed(4));
+          totalImputedCells++;
+        }
+      }
 
       samples.push({
         sampleId: rawSampleId,
-        diagnosis: isAD ? 'Alzheimer\'s Disease' : 'Healthy Control',
-        tissueType: 'Custom Bio-sample',
-        expressions
+        diagnosis,
+        tissueType: 'User Uploaded Bio-sample',
+        expressions,
       });
-    });
+    }
+
+    if (unrecognizedLabels.size > 0) {
+      return {
+        success: false,
+        columns,
+        samplePreview: rows.slice(0, 5),
+        error: `Ambiguous or unsupported diagnosis labels detected: [${Array.from(unrecognizedLabels)
+          .slice(0, 6)
+          .join(', ')}]. Map explicit AD vs Control label values in Column Mapping.`,
+      };
+    }
+
+    if (adCount < 2 || ctrlCount < 2) {
+      return {
+        success: false,
+        error: `Both classes require at least 2 samples for train/test splitting (found AD=${adCount}, Control=${ctrlCount}).`,
+      };
+    }
+
+    const scaleWarning =
+      maxExpr > 100
+        ? `Expression range [${minExpr.toFixed(1)}, ${maxExpr.toFixed(1)}] suggests unlogged counts/intensities; consider log2 normalization before interpreting fold changes.`
+        : undefined;
 
     const datasetMeta: DatasetMeta = {
       id: `CUSTOM_${Date.now()}`,
       name: fileName.replace(/\.[^/.]+$/, ''),
-      repository: 'User Uploaded Dataset',
+      repository: 'User Uploaded Dataset (Local Browser Memory)',
       accessionId: 'USER_CSV',
-      organism: 'Homo sapiens (Detected)',
+      organism: 'User Specified',
       tissueType: 'User Defined Sample Set',
       sampleCount: samples.length,
       adCount,
       controlCount: ctrlCount,
-      geneCount: geneColumns.length,
+      geneCount: validGenes.length,
       sourceUrl: 'Local User File',
       citation: 'User-provided experimental gene expression matrix.',
-      description: `Uploaded dataset containing ${samples.length} samples (${adCount} AD, ${ctrlCount} Healthy Control) across ${geneColumns.length} genes.`
+      description: `Validated local matrix: ${samples.length} samples (${adCount} AD, ${ctrlCount} Control) across ${validGenes.length} gene columns.`,
+      isSyntheticDemo: false,
+      dataOrigin: 'Local CSV/TSV file parsed in browser memory (never uploaded to NeuroLens servers).',
+      preprocessingNote:
+        totalImputedCells > 0
+          ? `${totalImputedCells} missing values imputed using column-wise feature mean.`
+          : 'No missing expression values detected.',
+      scaleWarning,
     };
 
     return {
       success: true,
       datasetMeta,
       samples,
-      genes: geneColumns,
-      columns
+      genes: validGenes,
+      columns,
+      samplePreview: rows.slice(0, 5),
     };
   } catch (err: any) {
     return {
       success: false,
-      error: `Error processing file: ${err.message || 'Unknown error'}`
+      error: err?.message || 'Unexpected error while parsing CSV file.',
     };
   }
 }

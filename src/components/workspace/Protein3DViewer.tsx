@@ -230,13 +230,13 @@ export const Protein3DViewer: React.FC<Protein3DViewerProps> = ({
   };
 
   return (
-    <div className={`relative rounded-2xl border border-slate-200 bg-white shadow-2xs overflow-hidden flex flex-col ${className}`}>
+    <div className={`relative rounded-2xl border border-[#D6C2AD] bg-[#FBF8F2] shadow-2xs overflow-hidden flex flex-col ${className}`}>
       {/* Top Header Toolbar */}
-      <div className="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between text-xs font-sans">
-        <div className="flex items-center gap-2 font-semibold text-slate-800">
-          <Eye className="w-4 h-4 text-sky-600 shrink-0" />
+      <div className="px-4 py-3 bg-[#F5EFE6] border-b border-[#D6C2AD] flex items-center justify-between text-xs font-sans">
+        <div className="flex items-center gap-2 font-semibold text-[#38251E]">
+          <Eye className="w-4 h-4 text-[#795C4A] shrink-0" />
           <span className="font-bold">3D Protein Structure Viewer</span>
-          <span className="font-mono text-[10px] bg-sky-100 text-sky-900 px-2 py-0.5 rounded font-bold border border-sky-300">
+          <span className="font-mono text-[10px] bg-[#EFE4D6] text-sky-900 px-2 py-0.5 rounded font-bold border border-sky-300">
             {structureSource}
           </span>
         </div>
@@ -246,7 +246,7 @@ export const Protein3DViewer: React.FC<Protein3DViewerProps> = ({
           <button
             onClick={() => setShowSurface(!showSurface)}
             className={`px-2.5 py-1 rounded-lg border text-[11px] font-medium transition-colors flex items-center gap-1 cursor-pointer ${
-              showSurface ? 'bg-sky-100 border-sky-300 text-sky-900 font-bold' : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-100'
+              showSurface ? 'bg-[#EFE4D6] border-sky-300 text-sky-900 font-bold' : 'bg-[#FBF8F2] border-[#D6C2AD] text-[#52382C] hover:bg-[#EFE4D6]'
             }`}
             title="Toggle Solvent Accessible Surface"
           >
@@ -257,7 +257,7 @@ export const Protein3DViewer: React.FC<Protein3DViewerProps> = ({
           <button
             onClick={toggleSpin}
             className={`px-2.5 py-1 rounded-lg border text-[11px] font-medium transition-colors flex items-center gap-1 cursor-pointer ${
-              isSpinning ? 'bg-sky-100 border-sky-300 text-sky-900 font-bold' : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-100'
+              isSpinning ? 'bg-[#EFE4D6] border-sky-300 text-sky-900 font-bold' : 'bg-[#FBF8F2] border-[#D6C2AD] text-[#52382C] hover:bg-[#EFE4D6]'
             }`}
             title="Toggle Spin Animation"
           >
@@ -267,7 +267,7 @@ export const Protein3DViewer: React.FC<Protein3DViewerProps> = ({
 
           <button
             onClick={handleResetCamera}
-            className="p-1.5 rounded-lg border bg-white border-slate-200 text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg border bg-[#FBF8F2] border-[#D6C2AD] text-[#52382C] hover:bg-[#EFE4D6] transition-colors cursor-pointer"
             title="Reset Camera View"
           >
             <RefreshCw className="w-3.5 h-3.5" />
@@ -276,12 +276,12 @@ export const Protein3DViewer: React.FC<Protein3DViewerProps> = ({
       </div>
 
       {/* Main 3D Canvas Area with EXPLICIT CSS HEIGHT (420px) */}
-      <div className="relative flex-1 min-h-[420px] bg-white flex items-center justify-center">
+      <div className="relative flex-1 min-h-[420px] bg-[#FBF8F2] flex items-center justify-center">
         {/* Loading Overlay */}
         {isLoading && (
-          <div className="absolute inset-0 bg-white/95 backdrop-blur-xs flex flex-col items-center justify-center gap-3 z-20">
-            <RefreshCw className="w-6 h-6 text-sky-600 animate-spin" />
-            <span className="text-xs font-semibold text-slate-700 font-mono text-center px-4">
+          <div className="absolute inset-0 bg-[#FBF8F2]/95 backdrop-blur-xs flex flex-col items-center justify-center gap-3 z-20">
+            <RefreshCw className="w-6 h-6 text-[#795C4A] animate-spin" />
+            <span className="text-xs font-semibold text-[#52382C] font-mono text-center px-4">
               {loadingStatus}
             </span>
           </div>
@@ -310,10 +310,10 @@ export const Protein3DViewer: React.FC<Protein3DViewerProps> = ({
 
         {/* Active Site & Docked Pose Legend Badge */}
         <div className="absolute bottom-3 left-3 right-3 pointer-events-none flex flex-wrap items-center justify-between gap-2 z-10 font-sans">
-          <div className="bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-xl border border-slate-200 text-[11px] shadow-2xs pointer-events-auto flex items-center gap-2">
+          <div className="bg-[#FBF8F2]/95 backdrop-blur-md px-3 py-1.5 rounded-xl border border-[#D6C2AD] text-[11px] shadow-2xs pointer-events-auto flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block" />
-            <span className="font-bold text-slate-800">Active Site / Pocket:</span>
-            <span className="font-mono text-slate-600">{target.activeSiteResidueNames.slice(0, 4).join(', ')}</span>
+            <span className="font-bold text-[#38251E]">Active Site / Pocket:</span>
+            <span className="font-mono text-[#52382C]">{target.activeSiteResidueNames.slice(0, 4).join(', ')}</span>
           </div>
 
           {dockedPose && (

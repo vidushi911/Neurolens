@@ -9,21 +9,21 @@ import { WorkspaceTab } from '../components/workspace/WorkspaceNav';
  */
 
 export const NEURAL_TREE_CONFIG = {
-  /** Original NeuroLens light canvas background */
-  backgroundColor: '#F5F8FC',
+  /** Warm ivory NeuroLens canvas background */
+  backgroundColor: '#FBF8F2',
 
-  /** Soft solid nerve & doodle palette (no gradients) */
+  /** Mocha × Espresso × Coffee × Cream palette */
   colors: {
-    trunkPrimary: '#5B7AD1',     // Soft royal-periwinkle
-    trunkSecondary: '#A5B4FC',   // Soft lavender-blue secondary strand
-    branchStroke: '#6482D6',     // Soft muted royal blue
-    twigStroke: '#7CC6EE',       // Soft sky cyan
-    doodleFill: '#FFFFFF',       // Crisp paper white lobe fill
-    doodleShadow: '#D6EFFA',     // Soft periwinkle doodle offset fill
-    cerebellumFill: '#EBF5FC',   // Very soft ice blue
-    nodeHalo: '#BAE6FD',         // Soft pastel sky pulse halo
-    nodeCore: '#FFFFFF',         // Node dot center
-    nodeRing: '#3B5DBF',         // Node dot outline
+    trunkPrimary: '#52382C',     // Coffee brown primary nerve tract
+    trunkSecondary: '#A58A76',   // Warm taupe secondary strand
+    branchStroke: '#795C4A',     // Mocha branch stroke
+    twigStroke: '#B79A70',       // Muted antique gold twig
+    doodleFill: '#F5EFE6',       // Warm cream cortex fill
+    doodleShadow: '#EFE4D6',     // Latte offset shadow
+    cerebellumFill: '#E9DED0',   // Warm beige cerebellum
+    nodeHalo: '#D6C2AD',         // Soft latte pulse halo
+    nodeCore: '#FBF8F2',         // Ivory node dot center
+    nodeRing: '#38251E',         // Espresso node dot outline
   },
 
   /**

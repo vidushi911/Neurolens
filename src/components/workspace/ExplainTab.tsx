@@ -55,27 +55,27 @@ export const ExplainTab: React.FC<ExplainTabProps> = ({
   return (
     <div className="space-y-8 max-w-5xl mx-auto pb-12 font-sans">
       {/* Header */}
-      <div className="border-b border-slate-200 pb-5">
+      <div className="border-b border-[#D6C2AD] pb-5">
         <div className="flex items-center gap-2">
-          <h1 className="text-2xl font-bold text-slate-900">Which genes drove the Alzheimer's prediction?</h1>
+          <h1 className="text-2xl font-bold text-[#38251E]">Which genes drove the Alzheimer's prediction?</h1>
           <HelpTooltip term="shap" />
         </div>
-        <p className="text-xs text-slate-500 mt-1">
+        <p className="text-xs text-[#795C4A] mt-1">
           TreeSHAP attributions reveal exact gene feature weights driving AD-associated profile predictions.
         </p>
       </div>
 
       {/* Perspective Toggle Bar (Model Explanation vs Biological Interpretation) */}
-      <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+      <div className="bg-[#FBF8F2] p-4 rounded-2xl border border-[#D6C2AD] shadow-xs flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
         <div className="flex items-center gap-2">
-          <span className="text-xs font-mono font-bold text-slate-700">Perspective:</span>
-          <div className="inline-flex p-1 bg-slate-100 rounded-xl text-xs font-mono">
+          <span className="text-xs font-mono font-bold text-[#52382C]">Perspective:</span>
+          <div className="inline-flex p-1 bg-[#EFE4D6] rounded-xl text-xs font-mono">
             <button
               onClick={() => setViewPerspective('model')}
               className={`px-3 py-1 rounded-lg font-bold transition-all ${
                 viewPerspective === 'model'
-                  ? 'bg-sky-100 text-sky-950 border border-sky-300 font-bold'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-[#EFE4D6] text-sky-950 border border-sky-300 font-bold'
+                  : 'text-[#52382C] hover:text-[#38251E]'
               }`}
             >
               Model Explanation (SHAP)
@@ -84,8 +84,8 @@ export const ExplainTab: React.FC<ExplainTabProps> = ({
               onClick={() => setViewPerspective('biology')}
               className={`px-3 py-1 rounded-lg font-bold transition-all ${
                 viewPerspective === 'biology'
-                  ? 'bg-sky-100 text-sky-950 border border-sky-300 font-bold'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-[#EFE4D6] text-sky-950 border border-sky-300 font-bold'
+                  : 'text-[#52382C] hover:text-[#38251E]'
               }`}
             >
               Biological Biomarkers
@@ -95,11 +95,11 @@ export const ExplainTab: React.FC<ExplainTabProps> = ({
 
         {/* View mode toggle */}
         <div className="flex items-center gap-2 text-xs font-mono">
-          <span className="text-slate-400">Plot:</span>
+          <span className="text-[#A58A76]">Plot:</span>
           <button
             onClick={() => setViewMode('bar')}
             className={`px-2.5 py-1 rounded-lg border font-bold ${
-              viewMode === 'bar' ? 'bg-sky-600 text-white border-sky-600' : 'bg-white text-slate-700 border-slate-200'
+              viewMode === 'bar' ? 'bg-[#52382C] text-white border-sky-600' : 'bg-[#FBF8F2] text-[#52382C] border-[#D6C2AD]'
             }`}
           >
             Bar Plot
@@ -107,7 +107,7 @@ export const ExplainTab: React.FC<ExplainTabProps> = ({
           <button
             onClick={() => setViewMode('beeswarm')}
             className={`px-2.5 py-1 rounded-lg border font-bold ${
-              viewMode === 'beeswarm' ? 'bg-sky-600 text-white border-sky-600' : 'bg-white text-slate-700 border-slate-200'
+              viewMode === 'beeswarm' ? 'bg-[#52382C] text-white border-sky-600' : 'bg-[#FBF8F2] text-[#52382C] border-[#D6C2AD]'
             }`}
           >
             SHAP Dots
@@ -118,32 +118,32 @@ export const ExplainTab: React.FC<ExplainTabProps> = ({
       {/* Main Content Layout */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {/* Left Gene Importance Visualization */}
-        <div className="md:col-span-2 bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-6">
+        <div className="md:col-span-2 bg-[#FBF8F2] p-6 rounded-2xl border border-[#D6C2AD] shadow-xs space-y-6">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
             <div>
-              <h3 className="text-sm font-bold text-slate-900">
+              <h3 className="text-sm font-bold text-[#38251E]">
                 {viewPerspective === 'model' ? 'Top Model-Driving Gene Attributions' : 'Prioritized Biomarker Genes'}
               </h3>
-              <p className="text-xs text-slate-500">Click any gene row to inspect UniProt annotations or trigger molecular docking.</p>
+              <p className="text-xs text-[#795C4A]">Click any gene row to inspect UniProt annotations or trigger molecular docking.</p>
             </div>
 
             {/* Filters */}
             <div className="flex items-center gap-2">
               <div className="relative">
-                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+                <Search className="w-3.5 h-3.5 text-[#A58A76] absolute left-2.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   placeholder="Search gene..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="text-xs pl-8 pr-3 py-1.5 border border-slate-200 rounded-lg focus:outline-none focus:border-sky-500"
+                  className="text-xs pl-8 pr-3 py-1.5 border border-[#D6C2AD] rounded-lg focus:outline-none focus:border-sky-500"
                 />
               </div>
 
               <select
                 value={directionFilter}
                 onChange={(e) => setDirectionFilter(e.target.value as any)}
-                className="text-xs p-1.5 border border-slate-200 rounded-lg bg-white font-mono"
+                className="text-xs p-1.5 border border-[#D6C2AD] rounded-lg bg-[#FBF8F2] font-mono"
               >
                 <option value="All">All Impact Directions</option>
                 <option value="Up in AD">Push AD (+)</option>
@@ -165,16 +165,16 @@ export const ExplainTab: React.FC<ExplainTabProps> = ({
                   onClick={() => setSelectedGene(gene)}
                   className={`p-3.5 rounded-xl border transition-all cursor-pointer space-y-2 ${
                     isSelected
-                      ? 'border-sky-400 bg-sky-50/50 shadow-xs ring-1 ring-sky-300'
-                      : 'border-slate-200 hover:border-slate-300 bg-white'
+                      ? 'border-sky-400 bg-[#F5EFE6]/50 shadow-xs ring-1 ring-sky-300'
+                      : 'border-[#D6C2AD] hover:border-[#B79A70] bg-[#FBF8F2]'
                   }`}
                 >
                   <div className="flex items-center justify-between text-xs">
                     <div className="flex items-center gap-2.5">
-                      <span className="w-5 h-5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-mono font-bold flex items-center justify-center">
+                      <span className="w-5 h-5 rounded-full bg-[#EFE4D6] text-[#52382C] text-[10px] font-mono font-bold flex items-center justify-center">
                         #{gene.rank}
                       </span>
-                      <span className="font-bold font-mono text-slate-900 text-sm">{gene.geneSymbol}</span>
+                      <span className="font-bold font-mono text-[#38251E] text-sm">{gene.geneSymbol}</span>
 
                       <span
                         className={`text-[9px] font-bold px-2 py-0.5 rounded-full ${
@@ -188,7 +188,7 @@ export const ExplainTab: React.FC<ExplainTabProps> = ({
                     </div>
 
                     <div className="flex items-center gap-3">
-                      <span className="font-mono text-xs font-bold text-slate-900">
+                      <span className="font-mono text-xs font-bold text-[#38251E]">
                         |SHAP|: {gene.meanAbsShap}
                       </span>
 
@@ -199,8 +199,8 @@ export const ExplainTab: React.FC<ExplainTabProps> = ({
                         }}
                         className={`p-1 rounded-md text-xs font-medium transition-colors ${
                           isSaved
-                            ? 'bg-emerald-600 text-white'
-                            : 'bg-slate-100 hover:bg-slate-200 text-slate-600'
+                            ? 'bg-[#52382C] text-white'
+                            : 'bg-[#EFE4D6] hover:bg-slate-200 text-[#52382C]'
                         }`}
                         title={isSaved ? 'Remove from My Pathway List' : 'Add to My Pathway List'}
                       >
@@ -211,7 +211,7 @@ export const ExplainTab: React.FC<ExplainTabProps> = ({
 
                   {/* Visual Bar */}
                   {viewMode === 'bar' ? (
-                    <div className="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
+                    <div className="h-2 w-full bg-[#EFE4D6] rounded-full overflow-hidden">
                       <div
                         className={`h-full rounded-full transition-all duration-300 ${
                           gene.direction === 'Up in AD' ? 'bg-rose-500' : 'bg-emerald-500'
@@ -239,13 +239,13 @@ export const ExplainTab: React.FC<ExplainTabProps> = ({
         </div>
 
         {/* Right Gene Detail Inspector Panel */}
-        <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-6 self-start sticky top-[80px]">
-          <h3 className="text-sm font-bold text-slate-900 border-b border-slate-100 pb-3 flex items-center justify-between">
+        <div className="bg-[#FBF8F2] p-6 rounded-2xl border border-[#D6C2AD] shadow-xs space-y-6 self-start sticky top-[80px]">
+          <h3 className="text-sm font-bold text-[#38251E] border-b border-slate-100 pb-3 flex items-center justify-between">
             <span>Biomarker Context Card</span>
             {selectedGene && (
               <button
                 onClick={() => onOpenGeneModal(selectedGene.geneSymbol)}
-                className="text-xs text-sky-700 hover:underline flex items-center gap-1 font-mono"
+                className="text-xs text-[#52382C] hover:underline flex items-center gap-1 font-mono"
               >
                 <span>Full Details</span>
                 <ExternalLink className="w-3 h-3" />
@@ -257,8 +257,8 @@ export const ExplainTab: React.FC<ExplainTabProps> = ({
             <div className="space-y-5 text-xs">
               <div className="flex items-center justify-between">
                 <div>
-                  <span className="text-[10px] font-mono text-slate-400 block uppercase">Gene Symbol</span>
-                  <h4 className="text-2xl font-bold font-mono text-slate-900">{selectedGene.geneSymbol}</h4>
+                  <span className="text-[10px] font-mono text-[#A58A76] block uppercase">Gene Symbol</span>
+                  <h4 className="text-2xl font-bold font-mono text-[#38251E]">{selectedGene.geneSymbol}</h4>
                 </div>
 
                 <span
@@ -273,9 +273,9 @@ export const ExplainTab: React.FC<ExplainTabProps> = ({
               </div>
 
               {/* Biological Annotation */}
-              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <strong className="text-[10px] font-mono uppercase text-slate-400 block">Biological Role &amp; Pathophysiology</strong>
-                <p className="text-slate-700 leading-relaxed">
+              <div className="p-3.5 rounded-xl bg-[#F5EFE6] border border-[#D6C2AD] space-y-1">
+                <strong className="text-[10px] font-mono uppercase text-[#A58A76] block">Biological Role &amp; Pathophysiology</strong>
+                <p className="text-[#52382C] leading-relaxed">
                   {ALZHEIMER_GENE_INFO[selectedGene.geneSymbol] || selectedGene.description || 'Key regulatory transcript implicated in cortical microglial and neuronal maintenance.'}
                 </p>
               </div>
@@ -284,7 +284,7 @@ export const ExplainTab: React.FC<ExplainTabProps> = ({
               {setActiveTab && (
                 <button
                   onClick={() => setActiveTab('docking')}
-                  className="w-full py-2.5 bg-sky-600 hover:bg-sky-500 text-white rounded-xl font-bold text-xs shadow-xs transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-2.5 bg-[#52382C] hover:bg-[#F5EFE6]0 text-white rounded-xl font-bold text-xs shadow-xs transition-colors flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <FlaskConical className="w-4 h-4 text-sky-200" />
                   <span>Dock {selectedGene.geneSymbol} Target Protein →</span>
@@ -309,8 +309,8 @@ export const ExplainTab: React.FC<ExplainTabProps> = ({
                 onClick={() => toggleMyPathwayGene(selectedGene.geneSymbol)}
                 className={`w-full py-2.5 rounded-xl font-bold text-xs transition-colors flex items-center justify-center gap-2 border ${
                   myPathwayGenes.includes(selectedGene.geneSymbol)
-                    ? 'bg-emerald-600 text-white border-emerald-600 hover:bg-emerald-500'
-                    : 'bg-slate-100 text-slate-800 border-slate-200 hover:bg-slate-200'
+                    ? 'bg-[#52382C] text-white border-emerald-600 hover:bg-[#38251E]'
+                    : 'bg-[#EFE4D6] text-[#38251E] border-[#D6C2AD] hover:bg-slate-200'
                 }`}
               >
                 {myPathwayGenes.includes(selectedGene.geneSymbol) ? (
@@ -320,14 +320,14 @@ export const ExplainTab: React.FC<ExplainTabProps> = ({
                   </>
                 ) : (
                   <>
-                    <PlusCircle className="w-4 h-4 text-slate-500" />
+                    <PlusCircle className="w-4 h-4 text-[#795C4A]" />
                     <span>Add to My Pathway List</span>
                   </>
                 )}
               </button>
             </div>
           ) : (
-            <p className="text-xs text-slate-400">Select a gene from the left to view details.</p>
+            <p className="text-xs text-[#A58A76]">Select a gene from the left to view details.</p>
           )}
         </div>
       </div>

@@ -34,14 +34,14 @@ export const SampleComparisonModal: React.FC<SampleComparisonModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-fade-in overflow-y-auto">
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-4xl w-full p-6 space-y-6 max-h-[90vh] overflow-y-auto">
+      <div className="bg-[#FBF8F2] rounded-2xl border border-[#D6C2AD] shadow-2xl max-w-4xl w-full p-6 space-y-6 max-h-[90vh] overflow-y-auto">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-slate-100 pb-4">
-          <div className="flex items-center gap-2 text-indigo-700 font-mono text-xs font-bold uppercase">
-            <GitCompare className="w-5 h-5 text-indigo-600" />
+          <div className="flex items-center gap-2 text-[#52382C] font-mono text-xs font-bold uppercase">
+            <GitCompare className="w-5 h-5 text-[#795C4A]" />
             <span>Sample-to-Sample Expression &amp; SHAP Comparison</span>
           </div>
-          <button onClick={onClose} className="p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100">
+          <button onClick={onClose} className="p-1 rounded-lg text-[#A58A76] hover:text-[#52382C] hover:bg-[#EFE4D6]">
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -49,14 +49,14 @@ export const SampleComparisonModal: React.FC<SampleComparisonModalProps> = ({
         {/* Sample Pickers Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* Sample A */}
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-            <label className="block text-[10px] font-mono uppercase text-slate-500 font-bold">
+          <div className="p-4 rounded-xl bg-[#F5EFE6] border border-[#D6C2AD] space-y-2">
+            <label className="block text-[10px] font-mono uppercase text-[#795C4A] font-bold">
               Select Sample A (Primary)
             </label>
             <select
               value={sampleIdA}
               onChange={(e) => setSampleIdA(e.target.value)}
-              className="w-full text-xs font-bold font-mono p-2 border border-slate-300 rounded-lg bg-white"
+              className="w-full text-xs font-bold font-mono p-2 border border-[#B79A70] rounded-lg bg-[#FBF8F2]"
             >
               {samples.map(s => (
                 <option key={s.sampleId} value={s.sampleId}>
@@ -68,15 +68,15 @@ export const SampleComparisonModal: React.FC<SampleComparisonModalProps> = ({
             {sampleA && (
               <div className="text-xs font-mono pt-1 space-y-1">
                 <div className="flex justify-between">
-                  <span className="text-slate-500">Group Label:</span>
+                  <span className="text-[#795C4A]">Group Label:</span>
                   <span className={sampleA.diagnosis === 'Alzheimer\'s Disease' ? 'font-bold text-rose-600' : 'font-bold text-emerald-600'}>
                     {sampleA.diagnosis === 'Alzheimer\'s Disease' ? 'AD-associated' : 'Control'}
                   </span>
                 </div>
                 {expA && (
                   <div className="flex justify-between">
-                    <span className="text-slate-500">Model Probability:</span>
-                    <strong className="text-slate-900">{(expA.adProbability * 100).toFixed(1)}% AD</strong>
+                    <span className="text-[#795C4A]">Model Probability:</span>
+                    <strong className="text-[#38251E]">{(expA.adProbability * 100).toFixed(1)}% AD</strong>
                   </div>
                 )}
               </div>
@@ -84,14 +84,14 @@ export const SampleComparisonModal: React.FC<SampleComparisonModalProps> = ({
           </div>
 
           {/* Sample B */}
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-            <label className="block text-[10px] font-mono uppercase text-slate-500 font-bold">
+          <div className="p-4 rounded-xl bg-[#F5EFE6] border border-[#D6C2AD] space-y-2">
+            <label className="block text-[10px] font-mono uppercase text-[#795C4A] font-bold">
               Select Sample B (Comparator)
             </label>
             <select
               value={sampleIdB}
               onChange={(e) => setSampleIdB(e.target.value)}
-              className="w-full text-xs font-bold font-mono p-2 border border-slate-300 rounded-lg bg-white"
+              className="w-full text-xs font-bold font-mono p-2 border border-[#B79A70] rounded-lg bg-[#FBF8F2]"
             >
               {samples.map(s => (
                 <option key={s.sampleId} value={s.sampleId}>
@@ -103,15 +103,15 @@ export const SampleComparisonModal: React.FC<SampleComparisonModalProps> = ({
             {sampleB && (
               <div className="text-xs font-mono pt-1 space-y-1">
                 <div className="flex justify-between">
-                  <span className="text-slate-500">Group Label:</span>
+                  <span className="text-[#795C4A]">Group Label:</span>
                   <span className={sampleB.diagnosis === 'Alzheimer\'s Disease' ? 'font-bold text-rose-600' : 'font-bold text-emerald-600'}>
                     {sampleB.diagnosis === 'Alzheimer\'s Disease' ? 'AD-associated' : 'Control'}
                   </span>
                 </div>
                 {expB && (
                   <div className="flex justify-between">
-                    <span className="text-slate-500">Model Probability:</span>
-                    <strong className="text-slate-900">{(expB.adProbability * 100).toFixed(1)}% AD</strong>
+                    <span className="text-[#795C4A]">Model Probability:</span>
+                    <strong className="text-[#38251E]">{(expB.adProbability * 100).toFixed(1)}% AD</strong>
                   </div>
                 )}
               </div>
@@ -121,13 +121,13 @@ export const SampleComparisonModal: React.FC<SampleComparisonModalProps> = ({
 
         {/* Side-by-Side Expression & Local SHAP Comparison Table */}
         <div className="space-y-3">
-          <h4 className="text-xs font-bold font-mono uppercase text-slate-700">
+          <h4 className="text-xs font-bold font-mono uppercase text-[#52382C]">
             Top Biomarker Differential Expression &amp; SHAP Impact
           </h4>
 
-          <div className="border border-slate-200 rounded-xl overflow-hidden text-xs">
+          <div className="border border-[#D6C2AD] rounded-xl overflow-hidden text-xs">
             <table className="w-full text-left border-collapse">
-              <thead className="bg-slate-100 text-slate-600 font-mono text-[10px] uppercase">
+              <thead className="bg-[#EFE4D6] text-[#52382C] font-mono text-[10px] uppercase">
                 <tr>
                   <th className="p-3">Gene</th>
                   <th className="p-3 text-center">{sampleIdA} Log2 Exp</th>
@@ -147,15 +147,15 @@ export const SampleComparisonModal: React.FC<SampleComparisonModalProps> = ({
                   const shapB = expB?.contributions.find(c => c.geneSymbol === gene)?.shapValue ?? 0;
 
                   return (
-                    <tr key={gene} className="hover:bg-slate-50">
+                    <tr key={gene} className="hover:bg-[#F5EFE6]">
                       <td
                         onClick={() => onOpenGeneModal && onOpenGeneModal(gene)}
-                        className="p-3 font-bold text-cyan-700 hover:underline cursor-pointer"
+                        className="p-3 font-bold text-[#52382C] hover:underline cursor-pointer"
                       >
                         {gene}
                       </td>
-                      <td className="p-3 text-center font-bold text-slate-900">{valA.toFixed(2)}</td>
-                      <td className="p-3 text-center font-bold text-slate-900">{valB.toFixed(2)}</td>
+                      <td className="p-3 text-center font-bold text-[#38251E]">{valA.toFixed(2)}</td>
+                      <td className="p-3 text-center font-bold text-[#38251E]">{valB.toFixed(2)}</td>
                       <td className={`p-3 text-center font-bold ${diff > 0 ? 'text-rose-600' : 'text-emerald-600'}`}>
                         {diff > 0 ? `+${diff.toFixed(2)}` : diff.toFixed(2)}
                       </td>

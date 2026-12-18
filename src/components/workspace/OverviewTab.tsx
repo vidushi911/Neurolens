@@ -270,23 +270,23 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
   return (
     <div className="max-w-5xl mx-auto pb-12 space-y-6 font-sans">
       {/* Compact Header */}
-      <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-[#FBF8F2] p-6 rounded-2xl border border-[#D6C2AD] shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
-          <div className="inline-flex items-center gap-2 text-sky-700 font-mono text-[11px] uppercase tracking-wider font-bold">
+          <div className="inline-flex items-center gap-2 text-[#52382C] font-mono text-[11px] uppercase tracking-wider font-bold">
             <BookOpen className="w-3.5 h-3.5" />
             <span>Quick Start Guide</span>
           </div>
-          <h1 className="text-2xl font-bold text-slate-900">
+          <h1 className="text-2xl font-bold text-[#38251E]">
             How to Use NeuroLens in 10 Steps
           </h1>
-          <p className="text-xs text-slate-600">
+          <p className="text-xs text-[#52382C]">
             Follow this step-by-step visual walkthrough from gene-expression selection to pathway mapping, 3D docking, and report export.
           </p>
         </div>
 
         <button
           onClick={() => setActiveTab('dataset')}
-          className="px-4 py-2.5 bg-[#3B5DBF] hover:opacity-95 text-white rounded-xl text-xs font-bold flex items-center gap-2 shrink-0 cursor-pointer transition-opacity"
+          className="px-4 py-2.5 bg-[#52382C] hover:opacity-95 text-white rounded-xl text-xs font-bold flex items-center gap-2 shrink-0 cursor-pointer transition-opacity"
         >
           <span>Start at Step 02</span>
           <ArrowRight className="w-3.5 h-3.5" />
@@ -298,10 +298,10 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
         {steps.map((step) => (
           <article
             key={step.num}
-            className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden flex flex-col justify-between hover:border-sky-300 transition-colors"
+            className="bg-[#FBF8F2] rounded-2xl border border-[#D6C2AD] shadow-xs overflow-hidden flex flex-col justify-between hover:border-sky-300 transition-colors"
           >
             {/* Visual Illustration / Image Header */}
-            <div className="relative bg-slate-50 border-b border-slate-100 px-4 py-3 flex items-center justify-center overflow-hidden">
+            <div className="relative bg-[#F5EFE6] border-b border-slate-100 px-4 py-3 flex items-center justify-center overflow-hidden">
               {step.image && (
                 <img
                   src={step.image}
@@ -309,7 +309,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
                   className="absolute inset-0 w-full h-full object-cover opacity-25"
                 />
               )}
-              <span className="absolute top-2.5 left-3 px-2 py-0.5 rounded-md bg-white/95 border border-slate-200 text-[10px] font-mono font-bold text-sky-800 shadow-2xs z-10">
+              <span className="absolute top-2.5 left-3 px-2 py-0.5 rounded-md bg-[#FBF8F2]/95 border border-[#D6C2AD] text-[10px] font-mono font-bold text-sky-800 shadow-2xs z-10">
                 STEP {step.num}
               </span>
               <div className="relative z-10 w-full">{step.illustration}</div>
@@ -318,8 +318,8 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
             {/* Brief Text + Action */}
             <div className="p-4 flex items-end justify-between gap-3 flex-1">
               <div className="space-y-1">
-                <h2 className="text-sm font-bold text-slate-900">{step.title}</h2>
-                <p className="text-xs text-slate-600 leading-relaxed">{step.summary}</p>
+                <h2 className="text-sm font-bold text-[#38251E]">{step.title}</h2>
+                <p className="text-xs text-[#52382C] leading-relaxed">{step.summary}</p>
               </div>
 
               {(step.tabId || step.geneSymbol) && (
@@ -331,7 +331,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
                       setActiveTab(step.tabId);
                     }
                   }}
-                  className="px-3 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-[11px] font-semibold shrink-0 cursor-pointer transition-colors"
+                  className="px-3 py-1.5 rounded-lg bg-[#F5EFE6] hover:bg-[#EFE4D6] text-sky-800 border border-[#D6C2AD] text-[11px] font-semibold shrink-0 cursor-pointer transition-colors"
                 >
                   {step.actionLabel} →
                 </button>
